@@ -1,7 +1,7 @@
 // Mesure d'audience GoatCounter : une image invisible qui envoie seulement l'adresse de la page vue.
 // Pas de cookie, pas de script externe. Rien n'est envoyé si le visiteur a refusé (page Confidentialité)
 // ou si son navigateur demande de ne pas être suivi.
-const AUDIENCE = ''; // à remplir avec le code GoatCounter, ex. 'https://musee-reussites.goatcounter.com/count'
+const AUDIENCE = 'https://musee-reussites.goatcounter.com/count';
 
 function audienceRefusee() {
   try { return localStorage.getItem('sans-audience') === 'oui'; } catch { return false; }
