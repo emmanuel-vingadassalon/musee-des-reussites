@@ -18,9 +18,10 @@
     <p id="salles"></p>
     <h2 id="frise">La frise, de 2006 à 2046</h2>
     <div id="liste"></div>
+    <div id="partage"></div>
   </main>
 
-  <footer>Nuit de l'Info 2026, équipe 404 Sommeil Not Found Turgot</footer>
+  <footer>Nuit de l'Info 2026, équipe 404 Sommeil Not Found Turgot. <a href="mentions-legales.html">Mentions légales</a>, <a href="confidentialite.html">Confidentialité</a>.</footer>
 
   <script src="app.js"></script>
   <script>
@@ -31,6 +32,7 @@
       document.querySelector('#salles').innerHTML = 'Ou choisissez une salle : ' +
         salles.map(s => `<a href="salle.html?id=${esc(s.id)}">${esc(s.nom)}</a>`).join(', ') + '.';
       document.querySelector('#liste').innerHTML = frise(liste, salles);
+      document.querySelector('#partage').innerHTML = partage('Le musée des réussites de l\'Humanité, de 2006 à 2046');
     })();
   </script>
 </body>

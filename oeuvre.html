@@ -12,7 +12,7 @@
 
   <main id="contenu"></main>
 
-  <footer>Nuit de l'Info 2026, équipe 404 Sommeil Not Found Turgot</footer>
+  <footer>Nuit de l'Info 2026, équipe 404 Sommeil Not Found Turgot. <a href="mentions-legales.html">Mentions légales</a>, <a href="confidentialite.html">Confidentialité</a>.</footer>
 
   <script src="app.js"></script>
   <script>
@@ -34,6 +34,7 @@
           <p class="cartel">${o.annee}, salle <a href="salle.html?id=${esc(o.salle)}">${esc(salle?.nom)}</a>.${o.futur ? ' <span class="futur-mention">Souvenir du futur.</span>' : ''}</p>
           ${o.image ? `<img src="${esc(o.image)}" alt="${esc(o.alt)}">` : ''}
           <p>${esc(o.texte)}</p>
+          ${partage(o.titre + ', au Musée des réussites de l\'Humanité')}
         </article>
         <nav class="visite" aria-label="Visite guidée">
           ${prev ? `<a rel="prev" href="?id=${esc(prev.id)}">Précédent : ${esc(prev.titre)}</a>` : '<span></span>'}

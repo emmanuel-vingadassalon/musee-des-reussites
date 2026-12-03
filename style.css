@@ -77,3 +77,21 @@ article img { max-width: 100%; height: auto; }
 }
 
 footer { border-top: 1px solid var(--bord); font-size: .9rem; }
+
+/* Pages de texte (mentions légales, confidentialité). */
+.texte { max-width: 44rem; }
+.texte h3 { margin: 2rem 0 .5rem; }
+
+.partage { margin-top: 2rem; }
+.masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: .6rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
