@@ -1,0 +1,79 @@
+/* Charte volontairement sobre : murs blancs de musée, texte noir, une seule couleur de lien.
+   Liste des 20 signes « site fait par l'IA » à éviter : voir CONTEXTE.md. */
+:root {
+  --fond: #ffffff;
+  --texte: #141414;
+  --doux: #555555;
+  --accent: #1a3a8f;
+  --futur: #a1341c;
+  --bord: #d9d9d9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1, h2 { line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 3rem 0 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.saut { position: absolute; left: -999px; }
+.saut:focus { left: 1rem; top: 1rem; background: var(--fond); padding: .5rem 1rem; }
+
+.bandeau, main, footer { max-width: 56rem; margin: 0 auto; padding: 1.25rem 1rem; }
+.bandeau { border-bottom: 1px solid var(--bord); }
+.logo { color: var(--texte); text-decoration: none; font-weight: 800; }
+.logo span, .intro, .accroche, .cartel, footer { color: var(--doux); }
+main { padding-block: 3rem; }
+
+.accroche { font-size: 1.25rem; max-width: 38rem; }
+.bouton {
+  display: inline-block;
+  margin: 1rem 0;
+  padding: .8rem 1.4rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+/* Frise chronologique : année à gauche, œuvre à droite, comme l'index d'un catalogue. */
+.frise { list-style: none; padding: 0; margin: 1rem 0 0; }
+.frise li {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  column-gap: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--bord);
+}
+.frise .annee { grid-row: span 2; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.frise a { font-size: 1.2rem; font-weight: 600; }
+.frise .salle { color: var(--doux); }
+.frise .futur .annee { color: var(--futur); }
+.frise .futur a { text-decoration-style: dashed; }
+.frise .aujourdhui { display: block; border-top: 3px solid var(--texte); font-weight: 700; }
+
+article { max-width: 40rem; }
+article img { max-width: 100%; height: auto; }
+.cartel { margin-top: 0; }
+.futur-mention { color: var(--futur); font-weight: 600; }
+
+.visite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bord);
+}
+
+footer { border-top: 1px solid var(--bord); font-size: .9rem; }

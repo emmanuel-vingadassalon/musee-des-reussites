@@ -1,0 +1,63 @@
+{
+  "salles": [
+    { "id": "sante", "nom": "Soigner", "intro": "Comment la science a appris à réparer le vivant." },
+    { "id": "espace", "nom": "Explorer", "intro": "Regarder plus loin, jusqu'aux origines de l'Univers." },
+    { "id": "planete", "nom": "Préserver", "intro": "Les combats gagnés pour garder une planète habitable." }
+  ],
+  "oeuvres": [
+    {
+      "id": "crispr", "salle": "sante", "annee": 2012, "futur": false,
+      "titre": "CRISPR-Cas9, les ciseaux de l'ADN",
+      "texte": "Emmanuelle Charpentier et Jennifer Doudna décrivent un outil capable de couper l'ADN à un endroit précis. Il ouvre la voie à de nouveaux traitements des maladies génétiques. Prix Nobel de chimie en 2020.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "arnm", "salle": "sante", "annee": 2020, "futur": false,
+      "titre": "Les vaccins à ARN messager",
+      "texte": "Moins d'un an après l'apparition du Covid-19, les premiers vaccins à ARN messager sont autorisés. Ils reposent sur des décennies de recherche, notamment celles de Katalin Karikó et Drew Weissman, prix Nobel de médecine en 2023.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "depistage", "salle": "sante", "annee": 2039, "futur": true,
+      "titre": "Le dépistage pour tous",
+      "texte": "Un simple test de salive, gratuit en pharmacie, repère plus de cent maladies avant les premiers symptômes.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "ondes", "salle": "espace", "annee": 2015, "futur": false,
+      "titre": "Les ondes gravitationnelles",
+      "texte": "Le 14 septembre 2015, les détecteurs LIGO captent pour la première fois les vibrations de l'espace-temps produites par la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "trou-noir", "salle": "espace", "annee": 2019, "futur": false,
+      "titre": "La première image d'un trou noir",
+      "texte": "Huit radiotélescopes reliés à travers la planète forment un télescope géant, l'Event Horizon Telescope. Il révèle l'ombre du trou noir de la galaxie M87.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "village-lunaire", "salle": "espace", "annee": 2041, "futur": true,
+      "titre": "Le premier village lunaire",
+      "texte": "Douze scientifiques de six pays vivent six mois sur la Lune, dans des modules imprimés en 3D avec le sol lunaire.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "accord-paris", "salle": "planete", "annee": 2015, "futur": false,
+      "titre": "L'accord de Paris sur le climat",
+      "texte": "Lors de la COP21, presque tous les pays du monde s'engagent à limiter le réchauffement bien en dessous de 2 °C. C'est le premier accord universel sur le climat.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "ozone", "salle": "planete", "annee": 2023, "futur": false,
+      "titre": "La couche d'ozone se répare",
+      "texte": "Un rapport soutenu par l'ONU confirme que la couche d'ozone se reconstitue, grâce à l'interdiction mondiale des CFC décidée en 1987. Au-dessus de l'Antarctique, elle devrait retrouver son état de 1980 vers 2066.",
+      "image": "", "alt": ""
+    },
+    {
+      "id": "charbon", "salle": "planete", "annee": 2044, "futur": true,
+      "titre": "La dernière centrale à charbon s'éteint",
+      "texte": "Le dernier pays qui produisait son électricité au charbon ferme sa dernière centrale. La fête est retransmise dans le monde entier.",
+      "image": "", "alt": ""
+    }
+  ]
+}
