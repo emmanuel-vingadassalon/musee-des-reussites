@@ -115,6 +115,8 @@ def page(chemin, titre, description, corps, image=None, image_alt=None, jsonld=N
         f'<link rel="stylesheet" href="{r}style.css?v={V}">',
         f'<script src="{r}app.js?v={V}" defer></script>',
     ]
+    if module == 'art/musee3d.js':
+        tete.append(f'<script src="{r}art/tot.js?v={V}"></script>')  # voir art/tot.js : évite le saut de l'accueil
     if module:
         tete.append(f'<script type="module" src="{r}{module}?v={V}"></script>')
         for dep in ('galerie', 'kit', 'palettes', 'voix'):
