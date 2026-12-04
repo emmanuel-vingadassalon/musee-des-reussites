@@ -62,7 +62,9 @@ main { padding-block: 3rem; }
 .frise .aujourdhui { display: block; border-top: 3px solid var(--texte); font-weight: 700; }
 
 article { max-width: 40rem; }
-article img { max-width: 100%; height: auto; }
+article img { max-width: 100%; max-height: 32rem; width: auto; height: auto; display: block; }
+figure { margin: 1.5rem 0; }
+figcaption { font-size: .85rem; color: var(--doux); margin-top: .4rem; }
 .cartel { margin-top: 0; }
 .futur-mention { color: var(--futur); font-weight: 600; }
 
