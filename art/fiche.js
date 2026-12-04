@@ -1,6 +1,6 @@
 // Fiche d'une œuvre : l'œuvre générative, son bouton pause, l'audioguide et le son (s'il existe).
-import { monter } from './galerie.js';
-import { quandVoix, lire, arreter, parle } from './voix.js';
+import { monter } from './galerie.js?v=8';
+import { quandVoix, lire, arreter, parle } from './voix.js?v=8';
 
 const canvas = document.querySelector('canvas[data-oeuvre]');
 const btnSon = document.getElementById('son');

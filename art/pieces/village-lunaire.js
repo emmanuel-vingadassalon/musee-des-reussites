@@ -1,7 +1,7 @@
 // Le premier village lunaire (2041, souvenir du futur).
 // Horizon lunaire, la Terre au-dessus. Des dômes s'impriment couche par couche avec le sol lunaire :
 // chaque ligne horizontale est une couche déposée par la buse d'un portique, qui avance de gauche à droite.
-import { TAU, bruit, fbm, clamp, cycle, rgba } from '../kit.js';
+import { TAU, bruit, fbm, clamp, cycle, rgba } from '../kit.js?v=8';
 
 const PERIODE = 40; // secondes : impression des dômes, pause, puis le village s'efface et recommence
 const DOMES = [     // position (fraction de la largeur), profondeur (0 loin, 1 près), taille, début (s)

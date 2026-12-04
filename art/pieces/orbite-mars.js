@@ -2,7 +2,7 @@
 // Schéma orbital : le Soleil, la Terre et Mars sur leurs orbites, l'ellipse de transfert de Hohmann tracée
 // au trait. Le vaisseau part quand Mars a environ 44° d'avance, parcourt la demi-ellipse en suivant les lois
 // de Kepler, puis se place en orbite autour de Mars. Rapport réel des orbites (1,524) ; une année = 20 s.
-import { TAU, clamp, cycle, doux, rgba } from '../kit.js';
+import { TAU, clamp, cycle, doux, rgba } from '../kit.js?v=8';
 
 const AN = 20;                                  // secondes pour une année terrestre
 const RAPPORT = 1.524;                          // rayon de l'orbite de Mars / rayon de l'orbite terrestre

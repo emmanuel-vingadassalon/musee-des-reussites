@@ -3,7 +3,7 @@
 // du centre (loi de Kepler). Le bas de l'anneau est plus lumineux, comme sur l'image réelle : la matière qui
 // vient vers nous y brille davantage (effet Doppler). Aucun flou : la lumière vient de la densité et de
 // l'opacité des traits.
-import { TAU, melange, rgba } from '../kit.js';
+import { TAU, melange, rgba } from '../kit.js?v=8';
 
 const NB = 9; // niveaux d'opacité : les arcs de même niveau sont tracés ensemble (un seul stroke)
 

@@ -3,7 +3,7 @@
 // d'onde part du couple et s'éloigne. En bas, le signal « chirp » se trace : fréquence et amplitude montent,
 // puis tout s'arrête net. La spirale suit les lois de la relativité au premier ordre : avec τ le temps
 // restant avant la fusion, la distance varie comme τ^(1/4), la phase comme τ^(5/8), l'amplitude comme τ^(-1/4).
-import { TAU, clamp, cycle, rgba } from '../kit.js';
+import { TAU, clamp, cycle, rgba } from '../kit.js?v=8';
 
 const PERIODE = 14, FUSION = 10.5; // secondes : durée de la boucle, instant de la fusion
 const K = 14.5;                    // règle le nombre de tours avant la fusion (une dizaine)

@@ -2,7 +2,7 @@
 // Un long ruban d'ARN, ses codons en quatre teintes, glisse à travers un ribosome. À chaque codon lu,
 // une perle de la même teinte sort par le haut : la chaîne s'allonge et se replie en protéine « spike »
 // (une tige et une tête à trois lobes), qui se détache puis s'efface. En boucle.
-import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js';
+import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js?v=8';
 
 const T = 28;   // secondes par cycle (un codon lu par seconde)
 const K = 28;   // codons par motif du ruban

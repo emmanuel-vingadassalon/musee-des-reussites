@@ -1,6 +1,6 @@
 # Musée des réussites de l'Humanité
 
-> Musée en ligne des inventions, découvertes et aventures humaines de 2006 à 2046. Les œuvres d'après 2026 sont des fictions (« souvenirs du futur »). Projet étudiant de l'équipe 404 Sommeil Not Found Turgot (BTS SIO, lycée Turgot), Nuit de l'Info 2026.
+> Musée en ligne, visitable en 3D dans le navigateur, des inventions, découvertes et aventures humaines de 2006 à 2046. Chaque œuvre est un programme (Canvas 2D) qui peint la réussite en direct, avec une version facile à lire. Les œuvres d'après 2026 sont des fictions (« souvenirs du futur »). Projet étudiant de l'équipe 404 Sommeil Not Found Turgot (BTS SIO, lycée Turgot), Nuit de l'Info 2026.
 
 ## Salles
 

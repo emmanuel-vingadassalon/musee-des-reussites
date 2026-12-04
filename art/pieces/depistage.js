@@ -1,7 +1,7 @@
 // 2039 (souvenir du futur) — Le dépistage pour tous.
 // Un rayon traverse une goutte ; la lumière s'ouvre en cône et se décompose en une centaine de raies fines.
 // Une ligne de lecture balaie le spectre : chaque raie lue change de teinte. Puis tout recommence.
-import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js';
+import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js?v=8';
 
 const T = 16;
 

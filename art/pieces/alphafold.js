@@ -2,7 +2,7 @@
 // Une chaîne de perles, d'abord étirée en ligne irrégulière, se replie en structure compacte
 // (hélices en accent, feuillets en vif, boucles à l'encre), puis se déplie : une boucle lente.
 // Coordonnées en ångströms, projetées en 3D avec une perspective légère.
-import { TAU, clamp, doux, cycle, lerp, melange } from '../kit.js';
+import { TAU, clamp, doux, cycle, lerp, melange } from '../kit.js?v=8';
 
 const PERIODE = 28;
 const DECALAGE = 10.8; // t = 6 montre la protéine repliée

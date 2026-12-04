@@ -1,7 +1,7 @@
 // La couche d'ozone se répare (2023).
 // Vue polaire de l'Antarctique en courbes de niveau : chaque saison le trou s'ouvre puis se referme,
 // et d'un cycle à l'autre il devient plus petit. Les points du bas gardent la mémoire des saisons.
-import { TAU, rgba, clamp, cycle, lerp, bruit, fbm } from '../kit.js';
+import { TAU, rgba, clamp, cycle, lerp, bruit, fbm } from '../kit.js?v=8';
 
 const SAISON = 10;     // secondes par saison
 const SAISONS = 6;     // nombre de saisons avant de recommencer (le trou est fermé à la jonction)

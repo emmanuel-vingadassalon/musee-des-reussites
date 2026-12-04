@@ -173,14 +173,13 @@ body:has(.fiche[data-salle="comprendre"]) { --mur: #561d1c; --accent: #f2a389; }
 
 /* Le seuil d'aujourd'hui : une arche, puis le musée du futur, encore en plans (sans toit). */
 .arche {
-  border: 30px solid #e9ebee;
-  border-bottom: 0;
-  display: flex;
-  justify-content: center;
-  font: 800 40px/1 system-ui, sans-serif;
-  color: #15171c;
+  border: solid #e9ebee;
+  border-width: 110px 170px 0;
+  padding-top: 22px;
+  text-align: center;
+  font: 800 48px/1 system-ui, sans-serif;
+  color: #e9ebee;
 }
-.arche::first-line { background: #e9ebee; }
 .arche-texte { display: grid; place-items: center; text-align: center; font: 600 30px/1.3 system-ui, sans-serif; color: #c9d6ff; padding: 0 140px; }
 .travee.seuil .sol { border-top: 8px solid #e9ebee; color: rgba(236, 238, 244, .3); }
 .travee.futur .mur, .travee.futur .sol {
@@ -266,3 +265,6 @@ html:not(.en-3d) .boutons, html:not(.en-3d) .aide { display: none; }
 .en-3d:not(.entre) .hud { display: none; }
 .en-3d .accueil { justify-content: safe center; overflow-y: auto; padding-bottom: 2rem; }
 @media (max-width: 899px) { .en-3d .accueil { padding-top: 4rem; } .en-3d .accueil h1 { font-size: 2.3rem; } }
+/* Vue en liste : annule la caméra et les positions 3D posées par le script. */
+.en-liste .vue, .en-liste .monde { position: static; transform: none !important; perspective: none !important; }
+.en-liste .decor, .en-liste .fin { display: none; }

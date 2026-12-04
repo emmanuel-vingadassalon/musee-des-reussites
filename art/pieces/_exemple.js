@@ -1,6 +1,6 @@
 // Exemple de référence pour écrire une œuvre (non exposé dans le musée).
 // Des orbites tracées au trait : chaque point a sa vitesse, choisie une fois dans setup.
-import { TAU, rgba } from '../kit.js';
+import { TAU, rgba } from '../kit.js?v=8';
 
 export default {
   pose: 6,

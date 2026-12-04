@@ -1,7 +1,7 @@
 // AlphaGo bat Lee Sedol (2016) : un goban 19×19 au trait, les pierres se posent une à une.
 // Les parties sont générées dans setup avec les vraies règles de capture ; un coup inattendu
 // (une « épaule » sur la cinquième ligne) est cerclé d'accent. La partie se remplit puis recommence.
-import { TAU, rgba, clamp } from '../kit.js';
+import { TAU, rgba, clamp } from '../kit.js?v=8';
 
 const N = 19;
 const COUPS = 170;      // coups par partie

@@ -1,7 +1,7 @@
 // 2006 — Le premier vaccin contre les papillomavirus.
 // La capside du virus : 72 capsomères (anneaux de 5 sous-unités) sur une sphère qui tourne lentement.
 // Des anticorps en Y arrivent un à un et se fixent à sa surface, puis la scène se vide et recommence.
-import { TAU, rgba, clamp, doux, cycle } from '../kit.js';
+import { TAU, rgba, clamp, doux, cycle } from '../kit.js?v=8';
 
 const CYCLE = 32;
 

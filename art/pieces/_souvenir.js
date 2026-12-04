@@ -1,7 +1,7 @@
 // Œuvre générique des « souvenirs du futur » écrits par les visiteurs.
 // La graine (tirée du souvenir) choisit une composition parmi quatre, puis tous ses réglages :
 // courbes de niveau, orbites, ramification, interférences. Fonctionne avec la palette de toute salle.
-import { TAU, rgba, clamp, doux, bruit } from '../kit.js';
+import { TAU, rgba, clamp, doux, bruit } from '../kit.js?v=8';
 
 const TYPES = ['niveaux', 'orbites', 'ramification', 'interferences'];
 
