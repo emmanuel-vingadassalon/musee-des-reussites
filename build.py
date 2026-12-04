@@ -17,7 +17,7 @@ import urllib.parse
 ICI = pathlib.Path(__file__).parent
 SITE = 'https://emmanuel-vingadassalon.github.io/musee-des-reussites/'
 RACINE_404 = '/musee-des-reussites/'  # la page 404 peut s'afficher à n'importe quelle adresse
-V = '5'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
+V = '6'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
 NOM = "Musée des réussites de l'Humanité"
 EQUIPE = '404 Sommeil Not Found Turgot'
 MOTS_INTERDITS = re.compile(r'\b(simples?|vraie?s?)\b', re.I)  # voir « les 20 signes » dans CONTEXTE.md
@@ -28,6 +28,10 @@ e = html.escape
 data = json.loads((ICI / 'data.json').read_text(encoding='utf-8'))
 salles = {s['id']: s for s in data['salles']}
 oeuvres = sorted(data['oeuvres'], key=lambda o: o['annee'])  # ordre de la visite guidée
+facile = json.loads((ICI / 'src' / 'facile.json').read_text(encoding='utf-8'))  # version « facile à lire »
+alts = {}  # description de chaque œuvre générative pour les lecteurs d'écran
+for f in sorted((ICI / 'art' / 'alt').glob('*.json')):
+    alts.update(json.loads(f.read_text(encoding='utf-8')))
 
 
 def verifier():
@@ -40,6 +44,8 @@ def verifier():
         assert 2006 <= o['annee'] <= 2046, f"{o['id']} : année hors du musée"
         assert o['futur'] == (o['annee'] > 2026), f"{o['id']} : « futur » ne correspond pas à l'année"
         assert o['titre'] and o['texte'], f"{o['id']} : titre ou texte vide"
+        assert (ICI / 'art' / 'pieces' / f"{o['id']}.js").is_file(), f"{o['id']} : œuvre générative absente"
+        assert o['id'] in facile and o['id'] in alts, f"{o['id']} : texte facile ou description manquant"
         if o['image']:
             assert (ICI / o['image']).is_file(), f"{o['id']} : image absente {o['image']}"
             for champ in ('alt', 'credit', 'source', 'largeur', 'hauteur'):
@@ -78,7 +84,7 @@ def frise(liste, r, avec_salle):
     return '<ol class="frise">\n' + '\n'.join(lignes) + '\n</ol>'
 
 
-def page(chemin, titre, description, corps, image=None, image_alt=None, jsonld=None, classe='', type_og='website'):
+def page(chemin, titre, description, corps, image=None, image_alt=None, jsonld=None, classe='', type_og='website', module=None):
     """Page complète : en-tête commun (SEO, partage, sécurité), contenu, pied de page."""
     est_404 = chemin == '404.html'
     r = RACINE_404 if est_404 else '../' * chemin.count('/')
@@ -109,6 +115,8 @@ def page(chemin, titre, description, corps, image=None, image_alt=None, jsonld=N
         f'<link rel="stylesheet" href="{r}style.css?v={V}">',
         f'<script src="{r}app.js?v={V}" defer></script>',
     ]
+    if module:
+        tete.append(f'<script type="module" src="{r}{module}?v={V}"></script>')
     if jsonld:
         # Données structurées schema.org. « </ » est échappé pour ne jamais fermer la balise script.
         tete.append('<script type="application/ld+json">'
@@ -141,16 +149,50 @@ def generer():
     site_ld = {'@type': 'WebSite', 'name': NOM, 'url': SITE, 'inLanguage': 'fr'}
     liens_salles = lambda r: ', '.join(f'<a href="{r}salles/{s["id"]}.html">{e(s["nom"])}</a>' for s in salles.values())
 
-    # Accueil
-    desc = (f"Quarante ans d'inventions, de découvertes et d'aventures humaines, de 2006 à 2046 : "
-            f"une visite guidée en {len(oeuvres)} œuvres et {len(salles)} salles, ouverte à tous.")
-    pages['index.html'] = page('index.html', NOM, desc, f'''<h1>{NOM}</h1>
-<p class="accroche">De 2006 à 2046 : quarante ans d'inventions, de découvertes et d'aventures humaines. Les vingt dernières années, nous les avons vues en revenant du futur.</p>
-<p><a class="bouton" href="oeuvres/{oeuvres[0]["id"]}.html">Commencer la visite guidée</a></p>
-<p>Ou choisissez une salle : {liens_salles('')}.</p>
-<h2 id="frise">La frise, de 2006 à 2046</h2>
-{frise(oeuvres, '', True)}
-{partage(SITE, "Le musée des réussites de l'Humanité, de 2006 à 2046")}''',
+    # Accueil : le musée en 3D. Sans JavaScript, la même page est une liste d'œuvres ordinaire.
+    desc = (f"Un musée en 3D à visiter de nuit : quarante ans de réussites humaines, de 2006 à 2046, "
+            f"en {len(oeuvres)} œuvres génératives et {len(salles)} salles, avec audioguide et visite guidée.")
+    def accroche(o):
+        s_ = salles[o['salle']]
+        date = f"{o['annee']}, salle {s_['nom']}." + (' Souvenir du futur.' if o['futur'] else '')
+        mention = '<p class="mention-futur">Souvenir du futur</p>' if o['futur'] else ''
+        return f'''<li id="{o["id"]}" data-annee="{o["annee"]}" data-salle="{o["salle"]}" data-futur="{int(o["futur"])}">
+<canvas data-oeuvre="{o["id"]}" data-salle="{o["salle"]}" role="img" aria-label="{e(alts[o["id"]])}"></canvas>
+<div class="plaque"><h3><a class="voir" href="oeuvres/{o["id"]}.html">{e(o["titre"])}</a></h3><p>{o["annee"]}, salle {e(s_["nom"])}</p>{mention}</div>
+<template><p class="date">{e(date)}</p><p class="texte">{e(o["texte"])}</p><details class="facile"><summary>Lire la version facile à lire</summary><p>{e(facile[o["id"]])}</p></details></template>
+</li>'''
+    pages['index.html'] = page('index.html', NOM, desc, f'''<section class="accueil" aria-labelledby="titre">
+<h1 id="titre">{NOM}</h1>
+<p class="accroche">Un couloir de quarante ans, de 2006 à 2046, à visiter de nuit. Chaque réussite y est une œuvre que le code peint en direct. Après 2026, le musée n'est encore qu'un plan : ses œuvres sont des souvenirs du futur.</p>
+<div class="boutons"><button type="button" class="bouton" id="commencer">Commencer la visite guidée</button><button type="button" class="second" id="explorer">Explorer librement</button></div>
+<p class="aide">Avancer : molette, flèches haut et bas, ou glisser du doigt. Passer d'une œuvre à l'autre : Tab, ou flèches gauche et droite. Revenir dans le couloir : Échap.</p>
+<p>Les salles : {liens_salles('')}.</p>
+</section>
+<h2 class="masque">Les œuvres, de 2006 à 2046</h2>
+<div class="vue" id="vue">
+<div class="monde" id="monde">
+<ol class="oeuvres">
+{chr(10).join(accroche(o) for o in oeuvres)}
+</ol>
+<div class="fin" id="fin"><p>2046. La suite du musée n'est pas encore construite : elle dépend de ce que nous ferons d'ici là.</p><button type="button" id="recommencer">Revenir en 2006</button></div>
+</div>
+</div>
+<div class="hud">
+<p class="temps" aria-hidden="true"><span id="annee">2006</span><span id="ecart">il y a 20 ans</span></p>
+<div class="commandes">
+<label for="curseur">Voyager dans le temps</label>
+<input type="range" id="curseur" min="2006" max="2046" step="1" value="2006">
+<button type="button" id="visite" aria-pressed="false">Visite guidée</button>
+<button type="button" id="pause-tout" aria-pressed="false">Arrêter les animations</button>
+<button type="button" id="liste">Afficher en liste</button>
+</div>
+</div>
+<aside class="panneau" id="panneau" hidden aria-labelledby="panneau-titre">
+<h2 id="panneau-titre" tabindex="-1"></h2>
+<div id="notice"></div>
+<p class="actions"><button type="button" id="ecouter" hidden>Écouter le cartel</button><button type="button" id="son" hidden>Écouter le signal</button><a id="fiche" href="./">Fiche complète de l'œuvre</a></p>
+<nav aria-label="Œuvres voisines"><span id="position"></span><button type="button" id="prec">Œuvre précédente</button><button type="button" id="suiv">Œuvre suivante</button><button type="button" id="retour">Revenir dans le couloir</button></nav>
+</aside>''', classe='musee3d', module='art/musee3d.js',
         jsonld={**site_ld, 'description': desc, 'publisher': {'@type': 'Organization', 'name': f'Équipe {EQUIPE}'}})
 
     # Salles
@@ -174,33 +216,40 @@ def generer():
         next_ = oeuvres[i + 1] if i + 1 < len(oeuvres) else None
         chemin, url = f'oeuvres/{o["id"]}.html', f'{SITE}oeuvres/{o["id"]}.html'
         s = salles[o['salle']]
-        figure = (f'<figure><img src="../{o["image"]}" alt="{e(o["alt"])}" width="{o["largeur"]}" height="{o["hauteur"]}" decoding="async">'
-                  f'<figcaption>Image : <a href="{e(o["source"])}">{e(o["credit"])}</a>, via Wikimedia Commons.</figcaption></figure>'
+        figure = (f'<figure class="archive"><img src="../{o["image"]}" alt="{e(o["alt"])}" width="{o["largeur"]}" height="{o["hauteur"]}" loading="lazy" decoding="async">'
+                  f'<figcaption>Document d\'archive. Image : <a href="{e(o["source"])}">{e(o["credit"])}</a>, via Wikimedia Commons.</figcaption></figure>'
                   if o['image'] else '')
+        toile = (f'<figure class="vivante"><canvas class="toile{" futur-toile" if o["futur"] else ""}" data-oeuvre="{o["id"]}" '
+                 f'data-salle="{o["salle"]}" role="img" aria-label="{e(alts[o["id"]])}"></canvas>'
+                 f'<figcaption>Œuvre générative : votre navigateur la peint en direct, à partir de son <a href="../art/pieces/{o["id"]}.js">code</a>. '
+                 f'<button type="button" class="pause-oeuvre" hidden>Mettre l\'œuvre en pause</button></figcaption></figure>')
         futur = ' <span class="futur-mention">Souvenir du futur.</span>' if o['futur'] else ''
         lien_prev = (f'<a rel="prev" href="{prev["id"]}.html">Précédent : {e(prev["titre"])}</a>'
                      if prev else '<span></span>')
         lien_next = (f'<a rel="next" href="{next_["id"]}.html">Suivant : {e(next_["titre"])}</a>'
                      if next_ else '<a href="../">Fin de la visite</a>')
-        og = f'og/{o["id"]}.jpg' if o['image'] else None
+        og = f'og/{o["id"]}.jpg' if (ICI / 'og' / f'{o["id"]}.jpg').is_file() else None
         ld = {'@type': 'CreativeWork', 'name': o['titre'], 'description': o['texte'], 'url': url, 'inLanguage': 'fr',
               'temporalCoverage': str(o['annee']), 'isPartOf': site_ld}
         if o['futur']:
             ld['genre'] = 'Fiction prospective'
         if o['image']:
             ld['image'] = SITE + o['image']
-        pages[chemin] = page(chemin, o['titre'], resume(f"{o['annee']}. {o['texte']}"), f'''<article>
+        pages[chemin] = page(chemin, o['titre'], resume(f"{o['annee']}. {o['texte']}"), f'''<article class="fiche" data-salle="{o["salle"]}">
 <h1>{e(o["titre"])}</h1>
 <p class="cartel">{o["annee"]}, salle <a href="../salles/{s["id"]}.html">{e(s["nom"])}</a>.{futur}</p>
+{toile}
+<p class="texte">{e(o["texte"])}</p>
+<details class="facile"><summary>Lire la version facile à lire</summary><p>{e(facile[o["id"]])}</p></details>
+<p class="actions"><button type="button" id="ecouter" hidden>Écouter le cartel</button><button type="button" id="son" hidden>Écouter le signal</button><a href="../#{o["id"]}">Voir l'œuvre dans le musée en 3D</a></p>
 {figure}
-<p>{e(o["texte"])}</p>
 {partage(url, f"{o['titre']}, au Musée des réussites de l'Humanité")}
 </article>
 <nav class="visite" aria-label="Visite guidée">
 {lien_prev}
 <span>Œuvre {i + 1} sur {len(oeuvres)}</span>
 {lien_next}
-</nav>''', image=og, image_alt=o['alt'] if o['image'] else None, jsonld=ld, type_og='article')
+</nav>''', image=og, image_alt=alts[o['id']], jsonld=ld, type_og='article', module='art/fiche.js')
 
     # Pages de texte (contenu dans src/)
     for chemin, titre, desc in [
