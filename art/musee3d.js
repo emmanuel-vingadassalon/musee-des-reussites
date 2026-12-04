@@ -7,8 +7,8 @@
 //
 // Unités : pixels CSS. L'axe z part de l'entrée (z = 0) et diminue quand on avance dans le temps.
 
-import { monter } from './galerie.js';
-import { quandVoix, lire, arreter, parle } from './voix.js';
+import { monter } from './galerie.js?v=8';
+import { quandVoix, lire, arreter, parle } from './voix.js?v=8';
 
 const L = 1000;            // largeur du couloir
 const S = 560;             // longueur d'une travée (une œuvre par travée)
@@ -126,23 +126,30 @@ function demarrer() {
   }
 
   let anneeAffichee = 0;
+  // N'écrit une propriété CSS que si sa valeur change : chaque écriture coûte un recalcul de style.
+  const ecrire = (el, prop, val) => {
+    const cle = '_' + prop;
+    if (el[cle] === val) return;
+    el[cle] = val;
+    if (prop.startsWith('--')) el.style.setProperty(prop, val); else el.style[prop] = val;
+  };
+  const brume = devant => (1 - clamp((Math.abs(devant) - 1500) / 3200, 0, 1)).toFixed(2);
   function appliquer() {
     monde.style.transform = `translateZ(${P}px) rotateX(${cam.pitch}rad) rotateY(${cam.yaw}rad) translate3d(${-cam.x}px, ${-cam.y}px, ${-cam.z}px)`;
-    // Brume : ce qui est loin se fond dans la nuit ; ce qui est très loin ou derrière n'est pas dessiné.
+    // Brume : ce qui est loin se fond dans la nuit. Le décor très loin ou derrière n'est pas affiché du tout.
     for (const t of travees) {
       const devant = cam.z - t.z;
       const loin = devant > 5600 || devant < -1500;
-      t.el.style.visibility = loin ? 'hidden' : '';
-      if (!loin) t.el.style.setProperty('--brume', (1 - clamp((Math.abs(devant) - 1500) / 3200, 0, 1)).toFixed(2));
+      ecrire(t.el, 'display', loin ? 'none' : '');
+      if (!loin) ecrire(t.el, '--brume', brume(devant));
     }
     for (const o of oeuvres) {
-      const devant = cam.z - o.z;
-      o.li.style.visibility = devant > 5600 || devant < -1500 ? 'hidden' : '';
-      o.li.style.opacity = (1 - clamp((Math.abs(devant) - 1500) / 3200, 0, 1)).toFixed(2);
+      // Seulement l'opacité : une œuvre lointaine reste dans la page pour le clavier et les lecteurs d'écran.
+      ecrire(o.li, 'opacity', brume(cam.z - o.z));
       // Les souvenirs du futur sont en esquisse grise et prennent leurs couleurs quand on s'approche.
       if (o.futur) {
-        const dist = Math.hypot(o.x - cam.x, o.z - cam.z);
-        o.canvas.style.filter = `grayscale(${clamp((dist - 600) / 1300, 0, 1).toFixed(2)})`;
+        const gris = clamp((Math.hypot(o.x - cam.x, o.z - cam.z) - 600) / 1300, 0, 1);
+        ecrire(o.canvas, 'filter', `grayscale(${(Math.round(gris * 20) / 20).toFixed(2)})`);
       }
     }
     const annee = actuel >= 0 ? oeuvres[actuel].annee : anneeEn(cam.z - 380);
@@ -206,13 +213,14 @@ function demarrer() {
     bouger();
   }
 
+  const en3d = () => racine.classList.contains('en-3d');
   addEventListener('wheel', e => {
-    if (panneau.contains(e.target)) return;
+    if (!en3d() || (e.target instanceof Node && panneau.contains(e.target))) return;
     marcher((e.deltaMode === 1 ? 40 : 1) * (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * 1.3);
   }, { passive: true });
 
   let doigt = null;
-  vue.addEventListener('touchstart', e => { doigt = e.touches[0].clientY; }, { passive: true });
+  vue.addEventListener('touchstart', e => { doigt = en3d() ? e.touches[0].clientY : null; }, { passive: true });
   vue.addEventListener('touchmove', e => {
     const y = e.touches[0].clientY;
     if (doigt !== null) marcher((doigt - y) * 3);
@@ -230,7 +238,7 @@ function demarrer() {
   });
 
   addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || !en3d()) return;
     const cible_ = e.target instanceof Element ? e.target : document.body;
     if (cible_.closest('input, textarea, select, summary')) return;
     if (panneau.contains(cible_) && e.key !== 'Escape') return;
@@ -286,7 +294,8 @@ function demarrer() {
     btnSon.hidden = !o.ctrl?.piece?.son;
     panneau.hidden = false;
     viser(o);
-    o.ctrl?.qualite(Math.min(2, 3 / Math.min(devicePixelRatio || 1, 2))); // plus de détails vue de près
+    o.ctrl?.qualite(netteteProche()); // plus de détails vue de près
+    monterProches();
     history.replaceState(null, '', '#' + o.id);
     if (!visite && parle()) arreter();
     btnEcouter.textContent = 'Écouter le cartel';
@@ -394,6 +403,33 @@ function demarrer() {
   $('commencer').addEventListener('click', () => visiteGuidee(0));
   $('explorer').addEventListener('click', () => { entrer(); cible.z = zDe(1) + 900; bouger(); $('curseur').focus(); });
 
+  // ---- Montage des œuvres : seulement celles proches du visiteur, une par tâche. ----
+  // Chaque œuvre charge son module et prépare son dessin : en les étalant, le chargement de la page
+  // ne bloque jamais le navigateur, et le téléphone ne garde en mémoire que les toiles utiles.
+  let montageEnCours = false, toutMonter = false;
+  async function monterProches() {
+    if (montageEnCours) return;
+    montageEnCours = true;
+    for (;;) {
+      const restantes = oeuvres.filter(o => !o.monte && (toutMonter || Math.abs(o.z - cam.z) < 3400 || o.i === actuel));
+      if (!restantes.length) break;
+      const o = restantes.reduce((a, b) => (Math.abs(a.z - cam.z) <= Math.abs(b.z - cam.z) ? a : b));
+      o.monte = true;
+      try {
+        o.ctrl = await monter(o.canvas, { externe: true });
+        if (toutEnPause) o.ctrl.pause(true);
+        if (o.i === actuel) { btnSon.hidden = !o.ctrl.piece.son; o.ctrl.qualite(netteteProche()); }
+      } catch (err) {
+        o.li.classList.add('sans-oeuvre');
+        console.warn('Œuvre non chargée :', o.id, err);
+      }
+      await new Promise(r => setTimeout(r, 0)); // rendre la main au navigateur entre deux œuvres
+    }
+    montageEnCours = false;
+    choisirAnimees();
+  }
+  const netteteProche = () => Math.min(2, 3 / Math.min(devicePixelRatio || 1, 2));
+
   // ---- Animation des œuvres : seulement les plus proches dans le champ de vision. ----
   let toutEnPause = false;
   function choisirAnimees() {
@@ -409,7 +445,7 @@ function demarrer() {
       .map(v => v.o);
     for (const o of oeuvres) o.ctrl?.animer(vues.includes(o));
   }
-  setInterval(() => { if (!document.hidden) choisirAnimees(); }, 400);
+  setInterval(() => { if (!document.hidden) { choisirAnimees(); monterProches(); } }, 400);
 
   const btnPause = $('pause-tout');
   btnPause.addEventListener('click', () => {
@@ -425,7 +461,15 @@ function demarrer() {
     const liste = racine.classList.toggle('en-liste');
     racine.classList.toggle('en-3d', !liste);
     btnListe.textContent = liste ? 'Revenir au musée en 3D' : 'Afficher en liste';
-    if (!liste) dimensionner();
+    if (liste) { arreterVisite(); quitter(false); toutMonter = true; monterProches(); }
+    else dimensionner();
+  });
+
+  addEventListener('hashchange', () => {
+    const i = oeuvres.findIndex(o => '#' + o.id === location.hash);
+    const an = /^#(\d{4})$/.exec(location.hash);
+    if (i >= 0 && i !== actuel) regarder(i);
+    else if (an) { quitter(false); entrer(); cible.z = clamp(zDeAnnee(Number(an[1])) + 420, Z_FIN, Z_DEPART); bouger(); }
   });
 
   // ---- Lancement ----
@@ -443,18 +487,5 @@ function demarrer() {
   appliquer();
   racine.classList.add('pret');
 
-  // Les œuvres sont montées une à une, en commençant par les plus proches.
-  (async () => {
-    for (const o of [...oeuvres].sort((a, b) => Math.abs(a.z - cam.z) - Math.abs(b.z - cam.z))) {
-      try {
-        o.ctrl = await monter(o.canvas, { externe: true });
-        if (toutEnPause) o.ctrl.pause(true);
-        if (o.i === actuel) { btnSon.hidden = !o.ctrl.piece.son; o.ctrl.qualite(Math.min(2, 3 / Math.min(devicePixelRatio || 1, 2))); }
-      } catch (err) {
-        o.li.classList.add('sans-oeuvre');
-        console.warn('Œuvre non chargée :', o.id, err);
-      }
-    }
-    choisirAnimees();
-  })();
+  monterProches();
 }

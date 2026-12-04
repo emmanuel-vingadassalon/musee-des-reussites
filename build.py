@@ -17,7 +17,7 @@ import urllib.parse
 ICI = pathlib.Path(__file__).parent
 SITE = 'https://emmanuel-vingadassalon.github.io/musee-des-reussites/'
 RACINE_404 = '/musee-des-reussites/'  # la page 404 peut s'afficher à n'importe quelle adresse
-V = '7'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
+V = '8'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
 NOM = "Musée des réussites de l'Humanité"
 EQUIPE = '404 Sommeil Not Found Turgot'
 MOTS_INTERDITS = re.compile(r'\b(simples?|vraie?s?)\b', re.I)  # voir « les 20 signes » dans CONTEXTE.md
@@ -117,6 +117,8 @@ def page(chemin, titre, description, corps, image=None, image_alt=None, jsonld=N
     ]
     if module:
         tete.append(f'<script type="module" src="{r}{module}?v={V}"></script>')
+        for dep in ('galerie', 'kit', 'palettes', 'voix'):
+            tete.append(f'<link rel="modulepreload" href="{r}art/{dep}.js?v={V}">')
     if jsonld:
         # Données structurées schema.org. « </ » est échappé pour ne jamais fermer la balise script.
         tete.append('<script type="application/ld+json">'
@@ -143,8 +145,20 @@ def page(chemin, titre, description, corps, image=None, image_alt=None, jsonld=N
 '''
 
 
+def versionner_modules():
+    """Ajoute ?v=V à chaque import relatif des modules de art/ : après une mise à jour, un visiteur ne peut
+    pas recevoir un mélange d'anciens et de nouveaux fichiers depuis le cache de GitHub Pages."""
+    motif = re.compile(r"""((?:from|import)\s*\(?\s*)(['"`])(\.{1,2}/[^'"`?]+\.js)(?:\?v=\w+)?\2""")
+    for f in (ICI / 'art').rglob('*.js'):
+        texte = f.read_text(encoding='utf-8')
+        nouveau = motif.sub(lambda m: f'{m[1]}{m[2]}{m[3]}?v={V}{m[2]}', texte)
+        if nouveau != texte:
+            f.write_text(nouveau, encoding='utf-8')
+
+
 def generer():
     verifier()
+    versionner_modules()
     pages = {}
     site_ld = {'@type': 'WebSite', 'name': NOM, 'url': SITE, 'inLanguage': 'fr'}
     liens_salles = lambda r: ', '.join(f'<a href="{r}salles/{s["id"]}.html">{e(s["nom"])}</a>' for s in salles.values())
@@ -165,7 +179,7 @@ def generer():
 <h1 id="titre">{NOM}</h1>
 <p class="accroche">Un couloir de quarante ans, de 2006 à 2046, à visiter de nuit. Chaque réussite y est une œuvre que le code peint en direct. Après 2026, le musée n'est encore qu'un plan : ses œuvres sont des souvenirs du futur.</p>
 <div class="boutons"><button type="button" class="bouton" id="commencer">Commencer la visite guidée</button><button type="button" class="second" id="explorer">Explorer librement</button></div>
-<p class="aide">Avancer : molette, flèches haut et bas, ou glisser du doigt. Passer d'une œuvre à l'autre : Tab, ou flèches gauche et droite. Revenir dans le couloir : Échap.</p>
+<p class="aide">Avancer : molette, flèches haut et bas, ou glisser du doigt. Passer d'une œuvre à l'autre : Tab, ou flèches gauche et droite. Ouvrir son cartel : Entrée. Revenir dans le couloir : Échap.</p>
 <p>Les salles : {liens_salles('')}.</p>
 </section>
 <h2 class="masque">Les œuvres, de 2006 à 2046</h2>
@@ -193,7 +207,11 @@ def generer():
 <p class="actions"><button type="button" id="ecouter" hidden>Écouter le cartel</button><button type="button" id="son" hidden>Écouter le signal</button><a id="fiche" href="./">Fiche complète de l'œuvre</a></p>
 <nav aria-label="Œuvres voisines"><span id="position"></span><button type="button" id="prec">Œuvre précédente</button><button type="button" id="suiv">Œuvre suivante</button><button type="button" id="retour">Revenir dans le couloir</button></nav>
 </aside>''', classe='musee3d', module='art/musee3d.js',
-        jsonld={**site_ld, 'description': desc, 'publisher': {'@type': 'Organization', 'name': f'Équipe {EQUIPE}'}})
+        jsonld={**site_ld, 'description': desc, 'publisher': {'@type': 'Organization', 'name': f'Équipe {EQUIPE}'},
+                'mainEntity': {'@type': 'ItemList', 'name': 'Les œuvres, de 2006 à 2046',
+                               'itemListOrder': 'https://schema.org/ItemListOrderAscending',
+                               'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': o['titre'],
+                                                    'url': f'{SITE}oeuvres/{o["id"]}.html'} for i, o in enumerate(oeuvres)]}})
 
     # Salles
     for s in salles.values():
@@ -287,7 +305,9 @@ def generer():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'<url><loc>{u}</loc><lastmod>{jour}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
     (ICI / 'llms.txt').write_text(
-        f'# {NOM}\n\n> Musée en ligne des inventions, découvertes et aventures humaines de 2006 à 2046. '
+        f'# {NOM}\n\n> Musée en ligne, visitable en 3D dans le navigateur, des inventions, découvertes et aventures humaines '
+        "de 2006 à 2046. Chaque œuvre est un programme (Canvas 2D) qui peint la réussite en direct, avec une version "
+        'facile à lire. '
         f"Les œuvres d'après 2026 sont des fictions (« souvenirs du futur »). Projet étudiant de l'équipe {EQUIPE} "
         "(BTS SIO, lycée Turgot), Nuit de l'Info 2026.\n\n## Salles\n\n"
         + ''.join(f'- [{s["nom"]}]({SITE}salles/{s["id"]}.html) : {s["intro"]}\n' for s in salles.values())

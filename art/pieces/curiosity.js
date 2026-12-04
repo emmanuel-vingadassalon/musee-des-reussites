@@ -2,7 +2,7 @@
 // Un relief martien en lignes de niveau (bruit fractal, calculé une seule fois) traversé par les deux
 // traces des roues, qui s'allongent. Détail réel : les roues de Curiosity sont percées de trous qui
 // impriment dans le sol le code Morse des lettres « JPL » (· − − −  · − − ·  · − · ·), à chaque tour de roue.
-import { bruit, fbm, clamp, cycle, rgba } from '../kit.js';
+import { bruit, fbm, clamp, cycle, rgba } from '../kit.js?v=8';
 
 const PERIODE = 48; // secondes : la traversée, une pause, puis les traces s'effacent et tout recommence
 const PAS = 2;      // px entre deux points du trajet rééchantillonné

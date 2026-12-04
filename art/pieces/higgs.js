@@ -1,7 +1,7 @@
 // Le boson de Higgs (2012) : affichage d'un événement de collision, vu dans l'axe des faisceaux.
 // Les particules chargées tracent des arcs et des spirales (champ magnétique) ;
 // deux traces droites, couleur accent, sont les deux photons laissés par le Higgs.
-import { TAU, rgba, clamp, doux, cycle } from '../kit.js';
+import { TAU, rgba, clamp, doux, cycle } from '../kit.js?v=8';
 
 const PERIODE = 6;          // une nouvelle collision toutes les 6 secondes
 const DECALAGE = 3.5;       // ainsi t = 6 tombe sur une collision entièrement tracée

@@ -1,8 +1,8 @@
 // Atelier : affiche une seule œuvre, pour la mettre au point et pour les captures (aperçus de partage).
 // Adresse : atelier.html?id=crispr&t=6&l=1200&h=630&anim=1
 //   t = instant montré, l et h = taille en pixels, anim=1 pour l'animer, graine et texte facultatifs.
-import { monter } from './galerie.js';
-import { OEUVRES } from './palettes.js';
+import { monter } from './galerie.js?v=8';
+import { OEUVRES } from './palettes.js?v=8';
 
 const q = new URLSearchParams(location.search);
 const id = q.get('id') || 'crispr';
