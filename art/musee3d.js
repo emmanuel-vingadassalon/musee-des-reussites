@@ -431,9 +431,13 @@ function demarrer() {
   new ResizeObserver(dimensionner).observe(vue);
   dimensionner();
   const depart = oeuvres.findIndex(o => '#' + o.id === location.hash);
+  const anneeDemandee = /^#(\d{4})$/.exec(location.hash); // lien direct vers une année : index.html#2015
   if (depart >= 0) {
     regarder(depart);
     Object.assign(cam, cible);
+  } else if (anneeDemandee) {
+    entrer();
+    cible.z = cam.z = clamp(zDeAnnee(Number(anneeDemandee[1])) + 420, Z_FIN, Z_DEPART);
   }
   appliquer();
   racine.classList.add('pret');

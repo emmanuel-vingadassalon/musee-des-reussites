@@ -17,7 +17,7 @@ import urllib.parse
 ICI = pathlib.Path(__file__).parent
 SITE = 'https://emmanuel-vingadassalon.github.io/musee-des-reussites/'
 RACINE_404 = '/musee-des-reussites/'  # la page 404 peut s'afficher à n'importe quelle adresse
-V = '6'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
+V = '7'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
 NOM = "Musée des réussites de l'Humanité"
 EQUIPE = '404 Sommeil Not Found Turgot'
 MOTS_INTERDITS = re.compile(r'\b(simples?|vraie?s?)\b', re.I)  # voir « les 20 signes » dans CONTEXTE.md
