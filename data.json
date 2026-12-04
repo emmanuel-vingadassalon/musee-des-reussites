@@ -2,62 +2,141 @@
   "salles": [
     { "id": "sante", "nom": "Soigner", "intro": "Comment la science a appris à réparer le vivant." },
     { "id": "espace", "nom": "Explorer", "intro": "Regarder plus loin, jusqu'aux origines de l'Univers." },
-    { "id": "planete", "nom": "Préserver", "intro": "Les combats gagnés pour garder une planète habitable." }
+    { "id": "planete", "nom": "Préserver", "intro": "Les combats gagnés pour garder une planète habitable." },
+    { "id": "comprendre", "nom": "Comprendre", "intro": "Percer les secrets de la matière, du vivant et de l'intelligence." }
   ],
   "oeuvres": [
+    {
+      "id": "papillomavirus", "salle": "sante", "annee": 2006, "futur": false,
+      "titre": "Le premier vaccin contre les papillomavirus",
+      "texte": "En 2006, un premier vaccin contre les papillomavirus humains est autorisé aux États-Unis puis en Europe. Ces virus causent la plupart des cancers du col de l'utérus. Là où la vaccination est large, ces cancers reculent nettement.",
+      "image": "img/papillomavirus.jpg", "alt": "Le vaccin Gardasil et sa boîte", "credit": "Jan Christian, CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Gardasil_vaccine_and_box.jpg"
+    },
     {
       "id": "crispr", "salle": "sante", "annee": 2012, "futur": false,
       "titre": "CRISPR-Cas9, les ciseaux de l'ADN",
       "texte": "Emmanuelle Charpentier et Jennifer Doudna décrivent un outil capable de couper l'ADN à un endroit précis. Il ouvre la voie à de nouveaux traitements des maladies génétiques. Prix Nobel de chimie en 2020.",
-      "image": "", "alt": ""
+      "image": "img/crispr.png", "alt": "Modèle 3D de la protéine Cas9, en blanc, qui tient un ARN guide et le brin d'ADN ciblé, en orange", "credit": "Thomas Splettstoesser, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Cas9_5AXW.png"
     },
     {
       "id": "arnm", "salle": "sante", "annee": 2020, "futur": false,
       "titre": "Les vaccins à ARN messager",
       "texte": "Moins d'un an après l'apparition du Covid-19, les premiers vaccins à ARN messager sont autorisés. Ils reposent sur des décennies de recherche, notamment celles de Katalin Karikó et Drew Weissman, prix Nobel de médecine en 2023.",
-      "image": "", "alt": ""
+      "image": "img/arnm.jpg", "alt": "Une main gantée tient un flacon de vaccin Pfizer-BioNTech contre le Covid-19", "credit": "U.S. Secretary of Defense, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Pfizer-BioNTech_COVID-19_vaccine_(2020)_E.jpg"
+    },
+    {
+      "id": "paludisme", "salle": "sante", "annee": 2021, "futur": false,
+      "titre": "Un vaccin contre le paludisme",
+      "texte": "En octobre 2021, l'Organisation mondiale de la santé recommande pour la première fois un vaccin contre le paludisme, pour les enfants d'Afrique. Cette maladie, transmise par des moustiques, tue chaque année des centaines de milliers d'enfants.",
+      "image": "img/paludisme.jpg", "alt": "Un moustique anophèle pique une peau humaine", "credit": "CDC, James Gathany, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+    },
+    {
+      "id": "polio", "salle": "sante", "annee": 2031, "futur": true,
+      "titre": "La poliomyélite est vaincue",
+      "texte": "L'Organisation mondiale de la santé déclare la poliomyélite éradiquée de la planète. C'est la deuxième maladie humaine vaincue, après la variole en 1980.",
+      "image": "", "alt": "", "credit": "", "source": ""
     },
     {
       "id": "depistage", "salle": "sante", "annee": 2039, "futur": true,
       "titre": "Le dépistage pour tous",
-      "texte": "Un simple test de salive, gratuit en pharmacie, repère plus de cent maladies avant les premiers symptômes.",
-      "image": "", "alt": ""
+      "texte": "Un test de salive, gratuit en pharmacie, repère plus de cent maladies avant les premiers symptômes.",
+      "image": "", "alt": "", "credit": "", "source": ""
+    },
+    {
+      "id": "curiosity", "salle": "espace", "annee": 2012, "futur": false,
+      "titre": "Curiosity se pose sur Mars",
+      "texte": "Le 6 août 2012, le robot Curiosity de la NASA se pose sur Mars après huit mois de voyage. Il découvre que la planète a eu de l'eau liquide et des conditions favorables à la vie.",
+      "image": "img/curiosity.jpg", "alt": "Autoportrait du robot Curiosity sur le sol de Mars", "credit": "NASA/JPL-Caltech/MSSS, domaine public", "source": "https://commons.wikimedia.org/wiki/File:PIA16149_MSL_Curiosity_Rover_Self_Portrait_colour_correction.jpg"
     },
     {
       "id": "ondes", "salle": "espace", "annee": 2015, "futur": false,
       "titre": "Les ondes gravitationnelles",
       "texte": "Le 14 septembre 2015, les détecteurs LIGO captent pour la première fois les vibrations de l'espace-temps produites par la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt.",
-      "image": "", "alt": ""
+      "image": "img/ondes.jpg", "alt": "Vue aérienne du détecteur LIGO de Hanford : deux tunnels de 4 km en forme de L dans le désert", "credit": "LIGO Laboratory, domaine public", "source": "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"
     },
     {
       "id": "trou-noir", "salle": "espace", "annee": 2019, "futur": false,
       "titre": "La première image d'un trou noir",
       "texte": "Huit radiotélescopes reliés à travers la planète forment un télescope géant, l'Event Horizon Telescope. Il révèle l'ombre du trou noir de la galaxie M87.",
-      "image": "", "alt": ""
+      "image": "img/trou-noir.jpg", "alt": "Un anneau de lumière orange autour d'une ombre noire : le trou noir de la galaxie M87", "credit": "Event Horizon Telescope, CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"
+    },
+    {
+      "id": "james-webb", "salle": "espace", "annee": 2022, "futur": false,
+      "titre": "Les premières images du télescope James Webb",
+      "texte": "Lancé fin 2021, le télescope spatial James Webb publie ses premières images en juillet 2022. Il observe des galaxies nées quelques centaines de millions d'années après le Big Bang.",
+      "image": "img/james-webb.jpg", "alt": "Des milliers de galaxies lointaines sur fond noir, dans la première image profonde du télescope James Webb", "credit": "NASA, ESA, CSA et STScI, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg"
+    },
+    {
+      "id": "orbite-mars", "salle": "espace", "annee": 2036, "futur": true,
+      "titre": "Le premier équipage autour de Mars",
+      "texte": "Quatre astronautes passent un mois en orbite autour de Mars et pilotent à distance des robots à la surface. Ils rentrent sur Terre après deux ans et demi de voyage.",
+      "image": "", "alt": "", "credit": "", "source": ""
     },
     {
       "id": "village-lunaire", "salle": "espace", "annee": 2041, "futur": true,
       "titre": "Le premier village lunaire",
       "texte": "Douze scientifiques de six pays vivent six mois sur la Lune, dans des modules imprimés en 3D avec le sol lunaire.",
-      "image": "", "alt": ""
+      "image": "", "alt": "", "credit": "", "source": ""
     },
     {
       "id": "accord-paris", "salle": "planete", "annee": 2015, "futur": false,
       "titre": "L'accord de Paris sur le climat",
       "texte": "Lors de la COP21, presque tous les pays du monde s'engagent à limiter le réchauffement bien en dessous de 2 °C. C'est le premier accord universel sur le climat.",
-      "image": "", "alt": ""
+      "image": "", "alt": "", "credit": "", "source": ""
+    },
+    {
+      "id": "kigali", "salle": "planete", "annee": 2016, "futur": false,
+      "titre": "L'amendement de Kigali",
+      "texte": "En 2016 à Kigali, au Rwanda, près de 200 pays s'engagent à réduire les HFC, des gaz utilisés dans les climatiseurs et les réfrigérateurs qui réchauffent fortement le climat. Cet accord prolonge le protocole de Montréal, qui protège déjà la couche d'ozone.",
+      "image": "img/kigali.jpg", "alt": "Le dôme du centre de conférences de Kigali", "credit": "Schlawgclart, CC0", "source": "https://commons.wikimedia.org/wiki/File:Kigali_convention_centre.jpg"
     },
     {
       "id": "ozone", "salle": "planete", "annee": 2023, "futur": false,
       "titre": "La couche d'ozone se répare",
       "texte": "Un rapport soutenu par l'ONU confirme que la couche d'ozone se reconstitue, grâce à l'interdiction mondiale des CFC décidée en 1987. Au-dessus de l'Antarctique, elle devrait retrouver son état de 1980 vers 2066.",
-      "image": "", "alt": ""
+      "image": "", "alt": "", "credit": "", "source": ""
+    },
+    {
+      "id": "haute-mer", "salle": "planete", "annee": 2023, "futur": false,
+      "titre": "Un traité pour protéger la haute mer",
+      "texte": "En juin 2023, les Nations unies adoptent le premier traité pour protéger la vie marine en haute mer, les eaux qui n'appartiennent à aucun pays. Elles couvrent près de la moitié de la surface de la planète.",
+      "image": "", "alt": "", "credit": "", "source": ""
+    },
+    {
+      "id": "recifs", "salle": "planete", "annee": 2035, "futur": true,
+      "titre": "Le retour des récifs de corail",
+      "texte": "Des coraux capables de résister aux vagues de chaleur, élevés puis replantés par des milliers de plongeurs bénévoles, recouvrent à nouveau des récifs que l'on croyait perdus.",
+      "image": "", "alt": "", "credit": "", "source": ""
     },
     {
       "id": "charbon", "salle": "planete", "annee": 2044, "futur": true,
       "titre": "La dernière centrale à charbon s'éteint",
       "texte": "Le dernier pays qui produisait son électricité au charbon ferme sa dernière centrale. La fête est retransmise dans le monde entier.",
-      "image": "", "alt": ""
+      "image": "", "alt": "", "credit": "", "source": ""
+    },
+    {
+      "id": "higgs", "salle": "comprendre", "annee": 2012, "futur": false,
+      "titre": "Le boson de Higgs",
+      "texte": "Le 4 juillet 2012, le CERN, près de Genève, annonce la découverte du boson de Higgs, une particule recherchée depuis près de cinquante ans. Elle explique pourquoi les particules ont une masse. Prix Nobel de physique en 2013.",
+      "image": "img/higgs.jpg", "alt": "Trajectoires de particules dans le détecteur CMS du CERN, lors d'une collision enregistrée en 2012", "credit": "CMS Collaboration, CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png"
+    },
+    {
+      "id": "alphago", "salle": "comprendre", "annee": 2016, "futur": false,
+      "titre": "Une machine gagne au jeu de go",
+      "texte": "En mars 2016, le programme AlphaGo bat Lee Sedol, l'un des meilleurs joueurs de go au monde. Ce jeu était jugé trop subtil pour une machine : cette victoire marque un tournant pour l'intelligence artificielle.",
+      "image": "", "alt": "", "credit": "", "source": ""
+    },
+    {
+      "id": "alphafold", "salle": "comprendre", "annee": 2020, "futur": false,
+      "titre": "AlphaFold prédit la forme des protéines",
+      "texte": "Fin 2020, le programme AlphaFold prédit la forme en 3D des protéines avec une précision proche de celle des expériences. Ce problème bloquait la biologie depuis cinquante ans. Prix Nobel de chimie en 2024.",
+      "image": "", "alt": "", "credit": "", "source": ""
+    },
+    {
+      "id": "traducteur", "salle": "comprendre", "annee": 2038, "futur": true,
+      "titre": "La fin de la barrière des langues",
+      "texte": "Des écouteurs traduisent en direct plus de mille langues, y compris des langues rares parlées par quelques milliers de personnes. Chacun parle sa langue, et tout le monde se comprend.",
+      "image": "", "alt": "", "credit": "", "source": ""
     }
   ]
 }
