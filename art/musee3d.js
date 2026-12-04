@@ -231,8 +231,9 @@ function demarrer() {
 
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.target.closest('input, textarea, select, details')) return;
-    if (panneau.contains(e.target) && e.key !== 'Escape') return;
+    const cible_ = e.target instanceof Element ? e.target : document.body;
+    if (cible_.closest('input, textarea, select, summary')) return;
+    if (panneau.contains(cible_) && e.key !== 'Escape') return;
     switch (e.key) {
       case 'ArrowUp': case 'z': case 'w': marcher(150); break;
       case 'ArrowDown': case 's': marcher(-150); break;
