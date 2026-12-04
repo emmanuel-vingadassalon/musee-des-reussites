@@ -1,12 +1,24 @@
-/* Charte volontairement sobre : murs blancs de musée, texte noir, une seule couleur de lien.
+/* Charte volontairement sobre : murs clairs de musée, texte noir, une seule couleur de lien.
    Liste des 20 signes « site fait par l'IA » à éviter : voir CONTEXTE.md. */
 :root {
-  --fond: #ffffff;
-  --texte: #141414;
-  --doux: #555555;
+  color-scheme: light dark;
+  --fond: #f7f8fa;
+  --texte: #141418;
+  --doux: #4f535b;
   --accent: #1a3a8f;
   --futur: #a1341c;
-  --bord: #d9d9d9;
+  --bord: #d5d8de;
+}
+/* Mode sombre : suit le réglage du système du visiteur. Contrastes vérifiés au-dessus de 4,5:1. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #121418;
+    --texte: #eceef2;
+    --doux: #a9aeb8;
+    --accent: #9db4ff;
+    --futur: #ff9b7d;
+    --bord: #2e333b;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -39,7 +51,7 @@ main { padding-block: 3rem; }
   margin: 1rem 0;
   padding: .8rem 1.4rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--fond);
   font-weight: 600;
   text-decoration: none;
   border-radius: 2px;
@@ -62,7 +74,7 @@ main { padding-block: 3rem; }
 .frise .aujourdhui { display: block; border-top: 3px solid var(--texte); font-weight: 700; }
 
 article { max-width: 40rem; }
-article img { max-width: 100%; max-height: 32rem; width: auto; height: auto; display: block; }
+article img { max-width: 100%; max-height: 32rem; width: auto; height: auto; display: block; background: #fff; }
 figure { margin: 1.5rem 0; }
 figcaption { font-size: .85rem; color: var(--doux); margin-top: .4rem; }
 .cartel { margin-top: 0; }
