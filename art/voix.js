@@ -3,6 +3,7 @@
 // les voix « en ligne » de certains navigateurs enverraient le texte lu à un serveur externe.
 
 let voix = null;
+let enCours = null;
 const abonnes = [];
 
 function choisir() {
@@ -29,10 +30,13 @@ export function lire(texte) {
     if (!voix) return fin(false);
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texte);
+    enCours = u; // garder une référence : sinon certains navigateurs perdent l'événement « end »
     u.voice = voix;
     u.lang = voix.lang;
-    u.onend = () => fin(true);
-    u.onerror = () => fin(false);
+    // Filet de sécurité : si la fin de lecture n'est jamais signalée, la visite guidée continue quand même.
+    const secours = setTimeout(() => fin(false), texte.length * 90 + 3000);
+    u.onend = () => { clearTimeout(secours); fin(true); };
+    u.onerror = () => { clearTimeout(secours); fin(false); };
     speechSynthesis.speak(u);
   });
 }

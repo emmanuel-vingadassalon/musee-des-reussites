@@ -7,8 +7,8 @@
 //
 // Unités : pixels CSS. L'axe z part de l'entrée (z = 0) et diminue quand on avance dans le temps.
 
-import { monter } from './galerie.js?v=8';
-import { quandVoix, lire, arreter, parle } from './voix.js?v=8';
+import { monter } from './galerie.js?v=9';
+import { quandVoix, lire, arreter, parle } from './voix.js?v=9';
 
 const L = 1000;            // largeur du couloir
 const S = 560;             // longueur d'une travée (une œuvre par travée)
@@ -190,11 +190,11 @@ function demarrer() {
     sortieAnnee.textContent = a;
     sortieEcart.textContent = ecart(a);
     racine.dataset.epoque = a > AUJOURDHUI ? 'futur' : 'present';
-    if (!glisse) curseur.value = a;
+    if (!glisse && document.activeElement !== curseur) curseur.value = a;
     curseur.setAttribute('aria-valuetext', `${a}, ${ecart(a)}`);
   }
   curseur.addEventListener('pointerdown', () => { glisse = true; });
-  addEventListener('pointerup', () => { glisse = false; });
+  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, () => { glisse = false; });
   curseur.addEventListener('input', () => {
     arreterVisite();
     if (actuel >= 0) quitter(false);
@@ -215,7 +215,9 @@ function demarrer() {
 
   const en3d = () => racine.classList.contains('en-3d');
   addEventListener('wheel', e => {
-    if (!en3d() || (e.target instanceof Node && panneau.contains(e.target))) return;
+    if (!en3d() || e.ctrlKey || (e.target instanceof Node && panneau.contains(e.target))) return;
+    const accueil = e.target instanceof Element && e.target.closest('.accueil');
+    if (accueil && !racine.classList.contains('entre') && accueil.scrollHeight > accueil.clientHeight) return;
     marcher((e.deltaMode === 1 ? 40 : 1) * (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * 1.3);
   }, { passive: true });
 
@@ -243,11 +245,11 @@ function demarrer() {
     if (cible_.closest('input, textarea, select, summary')) return;
     if (panneau.contains(cible_) && e.key !== 'Escape') return;
     switch (e.key) {
-      case 'ArrowUp': case 'z': case 'w': marcher(150); break;
-      case 'ArrowDown': case 's': marcher(-150); break;
-      case 'ArrowRight': case 'd': voisine(1, true); break;
-      case 'ArrowLeft': case 'q': case 'a': voisine(-1, true); break;
-      case 'Escape': if (actuel < 0 && !visiteEnCours) return; arreterVisite(); quitter(true); break;
+      case 'ArrowUp': marcher(150); break;
+      case 'ArrowDown': marcher(-150); break;
+      case 'ArrowRight': voisine(1, true); break;
+      case 'ArrowLeft': voisine(-1, true); break;
+      case 'Escape': if (actuel < 0 && !enVisite()) return; arreterVisite(); quitter(true); break;
       default: return;
     }
     e.preventDefault();
@@ -304,6 +306,8 @@ function demarrer() {
     if (focus) titre.focus({ preventScroll: true });
   }
 
+  let retourFocus = false;
+  const enVisite = () => racine.classList.contains('en-visite');
   function quitter(rendreFocus) {
     if (actuel < 0) return;
     const o = oeuvres[actuel];
@@ -317,7 +321,11 @@ function demarrer() {
     history.replaceState(null, '', location.pathname + location.search);
     choisirAnimees();
     bouger();
-    if (rendreFocus) o.lien.focus({ preventScroll: true });
+    if (rendreFocus) {
+      retourFocus = true; // le focus rendu au lien ne doit pas rouvrir l'œuvre
+      o.lien.focus({ preventScroll: true });
+      retourFocus = false;
+    }
   }
 
   // Œuvre suivante ou précédente ; dans le couloir, la plus proche devant (ou derrière) soi.
@@ -335,12 +343,13 @@ function demarrer() {
 
   for (const o of oeuvres) {
     o.lien.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // ouvrir la fiche dans un onglet reste possible
+      // En liste, ou avec Ctrl/Cmd/Maj : le lien ouvre normalement la fiche de l'œuvre.
+      if (!en3d() || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
       regarder(o.i, { focus: true });
     });
-    o.lien.addEventListener('focus', () => { if (actuel !== o.i && !visiteEnCours) regarder(o.i); });
-    o.canvas.addEventListener('click', () => regarder(o.i));
+    o.lien.addEventListener('focus', () => { if (en3d() && !retourFocus && !enVisite() && actuel !== o.i) regarder(o.i); });
+    o.canvas.addEventListener('click', () => { if (en3d()) regarder(o.i); });
   }
   vue.addEventListener('click', e => { if (e.target === vue || e.target.closest('.decor')) quitter(false); });
   btnPrec.addEventListener('click', () => regarder(actuel - 1, { focus: true }));
@@ -447,13 +456,16 @@ function demarrer() {
   }
   setInterval(() => { if (!document.hidden) { choisirAnimees(); monterProches(); } }, 400);
 
-  const btnPause = $('pause-tout');
-  btnPause.addEventListener('click', () => {
+  const boutonsPause = [$('pause-tout'), $('pause-panneau')];
+  for (const b of boutonsPause) b.addEventListener('click', () => {
     toutEnPause = !toutEnPause;
     for (const o of oeuvres) o.ctrl?.pause(toutEnPause);
-    btnPause.textContent = toutEnPause ? 'Animer les œuvres' : 'Arrêter les animations';
-    btnPause.setAttribute('aria-pressed', String(toutEnPause));
+    for (const x of boutonsPause) {
+      x.textContent = toutEnPause ? 'Animer les œuvres' : 'Arrêter les animations';
+      x.setAttribute('aria-pressed', String(toutEnPause));
+    }
   });
+  $('arret-visite').addEventListener('click', () => { arreterVisite(); titre.focus({ preventScroll: true }); });
 
   // Vue en liste, sans 3D (même contenu, pour qui préfère lire).
   const btnListe = $('liste');
@@ -464,6 +476,8 @@ function demarrer() {
     if (liste) { arreterVisite(); quitter(false); toutMonter = true; monterProches(); }
     else dimensionner();
   });
+
+  $('liste-accueil').addEventListener('click', () => { btnListe.click(); $('titre').scrollIntoView(); });
 
   addEventListener('hashchange', () => {
     const i = oeuvres.findIndex(o => '#' + o.id === location.hash);

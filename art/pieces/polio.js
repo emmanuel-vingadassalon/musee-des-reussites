@@ -1,7 +1,7 @@
 // 2031 (souvenir du futur) — La poliomyélite est vaincue.
 // Un champ de points s'allume ; ils s'éteignent un à un, d'abord nombreux puis de plus en plus rares,
 // jusqu'au dernier. Un seul cercle s'élargit à sa place, puis la toile reste vide et calme. Boucle lente.
-import { TAU, rgba, clamp, cycle, bruit, fbm } from '../kit.js?v=8';
+import { TAU, rgba, clamp, cycle, bruit, fbm } from '../kit.js?v=9';
 
 const T = 38, DEBUT = 3, FIN = 25;
 

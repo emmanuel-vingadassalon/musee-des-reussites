@@ -10,14 +10,14 @@
 // draw doit pouvoir peindre n'importe quel instant t directement (pas d'état qui s'accumule d'une image à
 // l'autre) : c'est ce qui permet l'arrêt sur image, la capture et le respect de « réduire les animations ».
 
-import { graine, hasard } from './kit.js?v=8';
-import { PALETTES } from './palettes.js?v=8';
+import { graine, hasard } from './kit.js?v=9';
+import { PALETTES } from './palettes.js?v=9';
 
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
 
 export async function monter(canvas, options = {}) {
   const id = canvas.dataset.oeuvre;
-  const module = await import(`./pieces/${id}.js?v=8`);
+  const module = await import(`./pieces/${id}.js?v=9`);
   const piece = module.default;
   const ctx = canvas.getContext('2d');
   const graineTexte = canvas.dataset.graine || id;

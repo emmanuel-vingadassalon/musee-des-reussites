@@ -17,7 +17,7 @@ import urllib.parse
 ICI = pathlib.Path(__file__).parent
 SITE = 'https://emmanuel-vingadassalon.github.io/musee-des-reussites/'
 RACINE_404 = '/musee-des-reussites/'  # la page 404 peut s'afficher à n'importe quelle adresse
-V = '8'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
+V = '9'  # version de style.css et app.js : l'augmenter quand ils changent (cache de GitHub Pages)
 NOM = "Musée des réussites de l'Humanité"
 EQUIPE = '404 Sommeil Not Found Turgot'
 MOTS_INTERDITS = re.compile(r'\b(simples?|vraie?s?)\b', re.I)  # voir « les 20 signes » dans CONTEXTE.md
@@ -178,7 +178,7 @@ def generer():
     pages['index.html'] = page('index.html', NOM, desc, f'''<section class="accueil" aria-labelledby="titre">
 <h1 id="titre">{NOM}</h1>
 <p class="accroche">Un couloir de quarante ans, de 2006 à 2046, à visiter de nuit. Chaque réussite y est une œuvre que le code peint en direct. Après 2026, le musée n'est encore qu'un plan : ses œuvres sont des souvenirs du futur.</p>
-<div class="boutons"><button type="button" class="bouton" id="commencer">Commencer la visite guidée</button><button type="button" class="second" id="explorer">Explorer librement</button></div>
+<div class="boutons"><button type="button" class="bouton" id="commencer">Commencer la visite guidée</button><button type="button" class="second" id="explorer">Explorer librement</button><button type="button" class="second" id="liste-accueil">Voir la liste des œuvres</button></div>
 <p class="aide">Avancer : molette, flèches haut et bas, ou glisser du doigt. Passer d'une œuvre à l'autre : Tab, ou flèches gauche et droite. Ouvrir son cartel : Entrée. Revenir dans le couloir : Échap.</p>
 <p>Les salles : {liens_salles('')}.</p>
 </section>
@@ -205,7 +205,7 @@ def generer():
 <h2 id="panneau-titre" tabindex="-1"></h2>
 <div id="notice"></div>
 <p class="actions"><button type="button" id="ecouter" hidden>Écouter le cartel</button><button type="button" id="son" hidden>Écouter le signal</button><a id="fiche" href="./">Fiche complète de l'œuvre</a></p>
-<nav aria-label="Œuvres voisines"><span id="position"></span><button type="button" id="prec">Œuvre précédente</button><button type="button" id="suiv">Œuvre suivante</button><button type="button" id="retour">Revenir dans le couloir</button></nav>
+<nav aria-label="Œuvres voisines"><span id="position"></span><button type="button" id="prec">Œuvre précédente</button><button type="button" id="suiv">Œuvre suivante</button><button type="button" id="retour">Revenir dans le couloir</button><button type="button" id="arret-visite">Arrêter la visite guidée</button><button type="button" id="pause-panneau" aria-pressed="false">Arrêter les animations</button></nav>
 </aside>''', classe='musee3d', module='art/musee3d.js',
         jsonld={**site_ld, 'description': desc, 'publisher': {'@type': 'Organization', 'name': f'Équipe {EQUIPE}'},
                 'mainEntity': {'@type': 'ItemList', 'name': 'Les œuvres, de 2006 à 2046',

@@ -1,7 +1,7 @@
 // Souvenir du futur, 2044 : la dernière centrale à charbon s'éteint.
 // Les fumées des cheminées s'arrêtent une à une ; quand la dernière s'éteint,
 // le voile du ciel se lève et les éoliennes de l'horizon se mettent à tourner.
-import { TAU, rgba, clamp, doux, cycle, lerp, melange, bruit } from '../kit.js?v=8';
+import { TAU, rgba, clamp, doux, cycle, lerp, melange, bruit } from '../kit.js?v=9';
 
 const P = 50;                 // durée d'un cycle complet (secondes)
 const N = 5;                  // cheminées
