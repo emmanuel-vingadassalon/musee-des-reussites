@@ -1,39 +1,69 @@
 <!doctype html>
+<!-- Page générée par build.py à partir de data.json et src/ : ne pas la modifier à la main. -->
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Musée des réussites de l'Humanité</title>
-  <meta name="description" content="Quarante ans d'inventions, de découvertes et d'aventures humaines, de 2006 à 2046.">
-  <link rel="stylesheet" href="style.css?v=4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://musee-reussites.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Musée des réussites de l&#x27;Humanité</title>
+<meta name="description" content="Quarante ans d&#x27;inventions, de découvertes et d&#x27;aventures humaines, de 2006 à 2046 : une visite guidée en 22 œuvres et 4 salles, ouverte à tous.">
+<link rel="canonical" href="https://emmanuel-vingadassalon.github.io/musee-des-reussites/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Musée des réussites de l&#x27;Humanité">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Musée des réussites de l&#x27;Humanité">
+<meta property="og:description" content="Quarante ans d&#x27;inventions, de découvertes et d&#x27;aventures humaines, de 2006 à 2046 : une visite guidée en 22 œuvres et 4 salles, ouverte à tous.">
+<meta property="og:url" content="https://emmanuel-vingadassalon.github.io/musee-des-reussites/">
+<meta property="og:image" content="https://emmanuel-vingadassalon.github.io/musee-des-reussites/og/musee.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Musée des réussites de l&#x27;Humanité">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Musée des réussites de l'Humanité", "url": "https://emmanuel-vingadassalon.github.io/musee-des-reussites/", "inLanguage": "fr", "description": "Quarante ans d'inventions, de découvertes et d'aventures humaines, de 2006 à 2046 : une visite guidée en 22 œuvres et 4 salles, ouverte à tous.", "publisher": {"@type": "Organization", "name": "Équipe 404 Sommeil Not Found Turgot"}}</script>
 </head>
 <body>
-  <a class="saut" href="#contenu">Aller au contenu</a>
-  <header class="bandeau"><a class="logo" href="index.html">Musée des réussites <span>2006 – 2046</span></a></header>
-
-  <main id="contenu">
-    <h1>Musée des réussites de l'Humanité</h1>
-    <p class="accroche">De 2006 à 2046 : quarante ans d'inventions, de découvertes et d'aventures humaines. Les vingt dernières années, nous les avons vues en revenant du futur.</p>
-    <p><a id="commencer" class="bouton" href="#frise">Commencer la visite guidée</a></p>
-    <p id="salles"></p>
-    <h2 id="frise">La frise, de 2006 à 2046</h2>
-    <div id="liste"></div>
-    <div id="partage"></div>
-  </main>
-
-  <footer>Nuit de l'Info 2026, équipe 404 Sommeil Not Found Turgot. <a href="mentions-legales.html">Mentions légales</a>, <a href="confidentialite.html">Confidentialité</a>.</footer>
-
-  <script src="app.js?v=4"></script>
-  <script>
-    (async () => {
-      const { salles } = await musee;
-      const liste = await parcours();
-      document.querySelector('#commencer').href = 'oeuvre.html?id=' + liste[0].id;
-      document.querySelector('#salles').innerHTML = 'Ou choisissez une salle : ' +
-        salles.map(s => `<a href="salle.html?id=${esc(s.id)}">${esc(s.nom)}</a>`).join(', ') + '.';
-      document.querySelector('#liste').innerHTML = frise(liste, salles);
-      document.querySelector('#partage').innerHTML = partage('Le musée des réussites de l\'Humanité, de 2006 à 2046');
-    })();
-  </script>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="bandeau"><a class="logo" href="./">Musée des réussites <span>2006 – 2046</span></a></header>
+<main id="contenu">
+<h1>Musée des réussites de l'Humanité</h1>
+<p class="accroche">De 2006 à 2046 : quarante ans d'inventions, de découvertes et d'aventures humaines. Les vingt dernières années, nous les avons vues en revenant du futur.</p>
+<p><a class="bouton" href="oeuvres/papillomavirus.html">Commencer la visite guidée</a></p>
+<p>Ou choisissez une salle : <a href="salles/sante.html">Soigner</a>, <a href="salles/espace.html">Explorer</a>, <a href="salles/planete.html">Préserver</a>, <a href="salles/comprendre.html">Comprendre</a>.</p>
+<h2 id="frise">La frise, de 2006 à 2046</h2>
+<ol class="frise">
+<li><span class="annee">2006</span> <a href="oeuvres/papillomavirus.html">Le premier vaccin contre les papillomavirus</a><span class="salle">Salle Soigner</span></li>
+<li><span class="annee">2012</span> <a href="oeuvres/crispr.html">CRISPR-Cas9, les ciseaux de l&#x27;ADN</a><span class="salle">Salle Soigner</span></li>
+<li><span class="annee">2012</span> <a href="oeuvres/curiosity.html">Curiosity se pose sur Mars</a><span class="salle">Salle Explorer</span></li>
+<li><span class="annee">2012</span> <a href="oeuvres/higgs.html">Le boson de Higgs</a><span class="salle">Salle Comprendre</span></li>
+<li><span class="annee">2015</span> <a href="oeuvres/ondes.html">Les ondes gravitationnelles</a><span class="salle">Salle Explorer</span></li>
+<li><span class="annee">2015</span> <a href="oeuvres/accord-paris.html">L&#x27;accord de Paris sur le climat</a><span class="salle">Salle Préserver</span></li>
+<li><span class="annee">2016</span> <a href="oeuvres/kigali.html">L&#x27;amendement de Kigali</a><span class="salle">Salle Préserver</span></li>
+<li><span class="annee">2016</span> <a href="oeuvres/alphago.html">Une machine gagne au jeu de go</a><span class="salle">Salle Comprendre</span></li>
+<li><span class="annee">2019</span> <a href="oeuvres/trou-noir.html">La première image d&#x27;un trou noir</a><span class="salle">Salle Explorer</span></li>
+<li><span class="annee">2020</span> <a href="oeuvres/arnm.html">Les vaccins à ARN messager</a><span class="salle">Salle Soigner</span></li>
+<li><span class="annee">2020</span> <a href="oeuvres/alphafold.html">AlphaFold prédit la forme des protéines</a><span class="salle">Salle Comprendre</span></li>
+<li><span class="annee">2021</span> <a href="oeuvres/paludisme.html">Un vaccin contre le paludisme</a><span class="salle">Salle Soigner</span></li>
+<li><span class="annee">2022</span> <a href="oeuvres/james-webb.html">Les premières images du télescope James Webb</a><span class="salle">Salle Explorer</span></li>
+<li><span class="annee">2023</span> <a href="oeuvres/ozone.html">La couche d&#x27;ozone se répare</a><span class="salle">Salle Préserver</span></li>
+<li><span class="annee">2023</span> <a href="oeuvres/haute-mer.html">Un traité pour protéger la haute mer</a><span class="salle">Salle Préserver</span></li>
+<li class="aujourdhui">Aujourd'hui, 2026. La suite est faite de souvenirs du futur.</li>
+<li class="futur"><span class="annee">2031</span> <a href="oeuvres/polio.html">La poliomyélite est vaincue</a><span class="salle">Salle Soigner</span></li>
+<li class="futur"><span class="annee">2035</span> <a href="oeuvres/recifs.html">Le retour des récifs de corail</a><span class="salle">Salle Préserver</span></li>
+<li class="futur"><span class="annee">2036</span> <a href="oeuvres/orbite-mars.html">Le premier équipage autour de Mars</a><span class="salle">Salle Explorer</span></li>
+<li class="futur"><span class="annee">2038</span> <a href="oeuvres/traducteur.html">La fin de la barrière des langues</a><span class="salle">Salle Comprendre</span></li>
+<li class="futur"><span class="annee">2039</span> <a href="oeuvres/depistage.html">Le dépistage pour tous</a><span class="salle">Salle Soigner</span></li>
+<li class="futur"><span class="annee">2041</span> <a href="oeuvres/village-lunaire.html">Le premier village lunaire</a><span class="salle">Salle Explorer</span></li>
+<li class="futur"><span class="annee">2044</span> <a href="oeuvres/charbon.html">La dernière centrale à charbon s&#x27;éteint</a><span class="salle">Salle Préserver</span></li>
+</ol>
+<p class="partage">Partager sur <a href="https://bsky.app/intent/compose?text=Le%20mus%C3%A9e%20des%20r%C3%A9ussites%20de%20l%27Humanit%C3%A9%2C%20de%202006%20%C3%A0%202046%20https%3A//emmanuel-vingadassalon.github.io/musee-des-reussites/" target="_blank" rel="noopener noreferrer">Bluesky<span class="masque"> (nouvel onglet)</span></a>, <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//emmanuel-vingadassalon.github.io/musee-des-reussites/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="masque"> (nouvel onglet)</span></a>, <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//emmanuel-vingadassalon.github.io/musee-des-reussites/" target="_blank" rel="noopener noreferrer">Facebook<span class="masque"> (nouvel onglet)</span></a>.</p>
+</main>
+<footer>Nuit de l'Info 2026, équipe 404 Sommeil Not Found Turgot. <a href="mentions-legales.html">Mentions légales</a>, <a href="confidentialite.html">Confidentialité</a>, <a href="https://github.com/emmanuel-vingadassalon/musee-des-reussites">code source</a>.</footer>
 </body>
 </html>

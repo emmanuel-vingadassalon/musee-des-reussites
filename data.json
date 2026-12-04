@@ -10,25 +10,25 @@
       "id": "papillomavirus", "salle": "sante", "annee": 2006, "futur": false,
       "titre": "Le premier vaccin contre les papillomavirus",
       "texte": "En 2006, un premier vaccin contre les papillomavirus humains est autorisé aux États-Unis puis en Europe. Ces virus causent la plupart des cancers du col de l'utérus. Là où la vaccination est large, ces cancers reculent nettement.",
-      "image": "img/papillomavirus.jpg", "alt": "Le vaccin Gardasil et sa boîte", "credit": "Jan Christian, CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Gardasil_vaccine_and_box.jpg"
+      "image": "img/papillomavirus.webp", "largeur": 960, "hauteur": 634, "alt": "Le vaccin Gardasil et sa boîte", "credit": "Jan Christian, CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Gardasil_vaccine_and_box.jpg"
     },
     {
       "id": "crispr", "salle": "sante", "annee": 2012, "futur": false,
       "titre": "CRISPR-Cas9, les ciseaux de l'ADN",
       "texte": "Emmanuelle Charpentier et Jennifer Doudna décrivent un outil capable de couper l'ADN à un endroit précis. Il ouvre la voie à de nouveaux traitements des maladies génétiques. Prix Nobel de chimie en 2020.",
-      "image": "img/crispr.png", "alt": "Modèle 3D de la protéine Cas9, en blanc, qui tient un ARN guide et le brin d'ADN ciblé, en orange", "credit": "Thomas Splettstoesser, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Cas9_5AXW.png"
+      "image": "img/crispr.webp", "largeur": 960, "hauteur": 687, "alt": "Modèle 3D de la protéine Cas9, en blanc, qui tient un ARN guide et le brin d'ADN ciblé, en orange", "credit": "Thomas Splettstoesser, CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Cas9_5AXW.png"
     },
     {
       "id": "arnm", "salle": "sante", "annee": 2020, "futur": false,
       "titre": "Les vaccins à ARN messager",
       "texte": "Moins d'un an après l'apparition du Covid-19, les premiers vaccins à ARN messager sont autorisés. Ils reposent sur des décennies de recherche, notamment celles de Katalin Karikó et Drew Weissman, prix Nobel de médecine en 2023.",
-      "image": "img/arnm.jpg", "alt": "Une main gantée tient un flacon de vaccin Pfizer-BioNTech contre le Covid-19", "credit": "U.S. Secretary of Defense, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Pfizer-BioNTech_COVID-19_vaccine_(2020)_E.jpg"
+      "image": "img/arnm.webp", "largeur": 960, "hauteur": 640, "alt": "Une main gantée tient un flacon de vaccin Pfizer-BioNTech contre le Covid-19", "credit": "U.S. Secretary of Defense, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Pfizer-BioNTech_COVID-19_vaccine_(2020)_E.jpg"
     },
     {
       "id": "paludisme", "salle": "sante", "annee": 2021, "futur": false,
       "titre": "Un vaccin contre le paludisme",
       "texte": "En octobre 2021, l'Organisation mondiale de la santé recommande pour la première fois un vaccin contre le paludisme, pour les enfants d'Afrique. Cette maladie, transmise par des moustiques, tue chaque année des centaines de milliers d'enfants.",
-      "image": "img/paludisme.jpg", "alt": "Un moustique anophèle pique une peau humaine", "credit": "CDC, James Gathany, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
+      "image": "img/paludisme.webp", "largeur": 960, "hauteur": 639, "alt": "Un moustique anophèle pique une peau humaine", "credit": "CDC, James Gathany, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg"
     },
     {
       "id": "polio", "salle": "sante", "annee": 2031, "futur": true,
@@ -46,25 +46,25 @@
       "id": "curiosity", "salle": "espace", "annee": 2012, "futur": false,
       "titre": "Curiosity se pose sur Mars",
       "texte": "Le 6 août 2012, le robot Curiosity de la NASA se pose sur Mars après huit mois de voyage. Il découvre que la planète a eu de l'eau liquide et des conditions favorables à la vie.",
-      "image": "img/curiosity.jpg", "alt": "Autoportrait du robot Curiosity sur le sol de Mars", "credit": "NASA/JPL-Caltech/MSSS, domaine public", "source": "https://commons.wikimedia.org/wiki/File:PIA16149_MSL_Curiosity_Rover_Self_Portrait_colour_correction.jpg"
+      "image": "img/curiosity.webp", "largeur": 960, "hauteur": 890, "alt": "Autoportrait du robot Curiosity sur le sol de Mars", "credit": "NASA/JPL-Caltech/MSSS, domaine public", "source": "https://commons.wikimedia.org/wiki/File:PIA16149_MSL_Curiosity_Rover_Self_Portrait_colour_correction.jpg"
     },
     {
       "id": "ondes", "salle": "espace", "annee": 2015, "futur": false,
       "titre": "Les ondes gravitationnelles",
       "texte": "Le 14 septembre 2015, les détecteurs LIGO captent pour la première fois les vibrations de l'espace-temps produites par la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt.",
-      "image": "img/ondes.jpg", "alt": "Vue aérienne du détecteur LIGO de Hanford : deux tunnels de 4 km en forme de L dans le désert", "credit": "LIGO Laboratory, domaine public", "source": "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"
+      "image": "img/ondes.webp", "largeur": 960, "hauteur": 640, "alt": "Vue aérienne du détecteur LIGO de Hanford : deux tunnels de 4 km en forme de L dans le désert", "credit": "LIGO Laboratory, domaine public", "source": "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"
     },
     {
       "id": "trou-noir", "salle": "espace", "annee": 2019, "futur": false,
       "titre": "La première image d'un trou noir",
       "texte": "Huit radiotélescopes reliés à travers la planète forment un télescope géant, l'Event Horizon Telescope. Il révèle l'ombre du trou noir de la galaxie M87.",
-      "image": "img/trou-noir.jpg", "alt": "Un anneau de lumière orange autour d'une ombre noire : le trou noir de la galaxie M87", "credit": "Event Horizon Telescope, CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"
+      "image": "img/trou-noir.webp", "largeur": 960, "hauteur": 960, "alt": "Un anneau de lumière orange autour d'une ombre noire : le trou noir de la galaxie M87", "credit": "Event Horizon Telescope, CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"
     },
     {
       "id": "james-webb", "salle": "espace", "annee": 2022, "futur": false,
       "titre": "Les premières images du télescope James Webb",
       "texte": "Lancé fin 2021, le télescope spatial James Webb publie ses premières images en juillet 2022. Il observe des galaxies nées quelques centaines de millions d'années après le Big Bang.",
-      "image": "img/james-webb.jpg", "alt": "Des milliers de galaxies lointaines sur fond noir, dans la première image profonde du télescope James Webb", "credit": "NASA, ESA, CSA et STScI, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg"
+      "image": "img/james-webb.webp", "largeur": 960, "hauteur": 980, "alt": "Des milliers de galaxies lointaines sur fond noir, dans la première image profonde du télescope James Webb", "credit": "NASA, ESA, CSA et STScI, domaine public", "source": "https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg"
     },
     {
       "id": "orbite-mars", "salle": "espace", "annee": 2036, "futur": true,
@@ -88,7 +88,7 @@
       "id": "kigali", "salle": "planete", "annee": 2016, "futur": false,
       "titre": "L'amendement de Kigali",
       "texte": "En 2016 à Kigali, au Rwanda, près de 200 pays s'engagent à réduire les HFC, des gaz utilisés dans les climatiseurs et les réfrigérateurs qui réchauffent fortement le climat. Cet accord prolonge le protocole de Montréal, qui protège déjà la couche d'ozone.",
-      "image": "img/kigali.jpg", "alt": "Le dôme du centre de conférences de Kigali", "credit": "Schlawgclart, CC0", "source": "https://commons.wikimedia.org/wiki/File:Kigali_convention_centre.jpg"
+      "image": "img/kigali.webp", "largeur": 960, "hauteur": 1280, "alt": "Le dôme du centre de conférences de Kigali", "credit": "Schlawgclart, CC0", "source": "https://commons.wikimedia.org/wiki/File:Kigali_convention_centre.jpg"
     },
     {
       "id": "ozone", "salle": "planete", "annee": 2023, "futur": false,
@@ -118,7 +118,7 @@
       "id": "higgs", "salle": "comprendre", "annee": 2012, "futur": false,
       "titre": "Le boson de Higgs",
       "texte": "Le 4 juillet 2012, le CERN, près de Genève, annonce la découverte du boson de Higgs, une particule recherchée depuis près de cinquante ans. Elle explique pourquoi les particules ont une masse. Prix Nobel de physique en 2013.",
-      "image": "img/higgs.jpg", "alt": "Trajectoires de particules dans le détecteur CMS du CERN, lors d'une collision enregistrée en 2012", "credit": "CMS Collaboration, CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png"
+      "image": "img/higgs.webp", "largeur": 960, "hauteur": 614, "alt": "Trajectoires de particules dans le détecteur CMS du CERN, lors d'une collision enregistrée en 2012", "credit": "CMS Collaboration, CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png"
     },
     {
       "id": "alphago", "salle": "comprendre", "annee": 2016, "futur": false,

@@ -1,0 +1,41 @@
+# Musée des réussites de l'Humanité
+
+> Musée en ligne des inventions, découvertes et aventures humaines de 2006 à 2046. Les œuvres d'après 2026 sont des fictions (« souvenirs du futur »). Projet étudiant de l'équipe 404 Sommeil Not Found Turgot (BTS SIO, lycée Turgot), Nuit de l'Info 2026.
+
+## Salles
+
+- [Soigner](https://emmanuel-vingadassalon.github.io/musee-des-reussites/salles/sante.html) : Comment la science a appris à réparer le vivant.
+- [Explorer](https://emmanuel-vingadassalon.github.io/musee-des-reussites/salles/espace.html) : Regarder plus loin, jusqu'aux origines de l'Univers.
+- [Préserver](https://emmanuel-vingadassalon.github.io/musee-des-reussites/salles/planete.html) : Les combats gagnés pour garder une planète habitable.
+- [Comprendre](https://emmanuel-vingadassalon.github.io/musee-des-reussites/salles/comprendre.html) : Percer les secrets de la matière, du vivant et de l'intelligence.
+
+## Œuvres, dans l'ordre de la visite
+
+- [2006, Le premier vaccin contre les papillomavirus](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/papillomavirus.html)
+- [2012, CRISPR-Cas9, les ciseaux de l'ADN](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/crispr.html)
+- [2012, Curiosity se pose sur Mars](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/curiosity.html)
+- [2012, Le boson de Higgs](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/higgs.html)
+- [2015, Les ondes gravitationnelles](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/ondes.html)
+- [2015, L'accord de Paris sur le climat](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/accord-paris.html)
+- [2016, L'amendement de Kigali](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/kigali.html)
+- [2016, Une machine gagne au jeu de go](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/alphago.html)
+- [2019, La première image d'un trou noir](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/trou-noir.html)
+- [2020, Les vaccins à ARN messager](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/arnm.html)
+- [2020, AlphaFold prédit la forme des protéines](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/alphafold.html)
+- [2021, Un vaccin contre le paludisme](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/paludisme.html)
+- [2022, Les premières images du télescope James Webb](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/james-webb.html)
+- [2023, La couche d'ozone se répare](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/ozone.html)
+- [2023, Un traité pour protéger la haute mer](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/haute-mer.html)
+- [2031, La poliomyélite est vaincue](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/polio.html) (fiction)
+- [2035, Le retour des récifs de corail](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/recifs.html) (fiction)
+- [2036, Le premier équipage autour de Mars](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/orbite-mars.html) (fiction)
+- [2038, La fin de la barrière des langues](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/traducteur.html) (fiction)
+- [2039, Le dépistage pour tous](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/depistage.html) (fiction)
+- [2041, Le premier village lunaire](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/village-lunaire.html) (fiction)
+- [2044, La dernière centrale à charbon s'éteint](https://emmanuel-vingadassalon.github.io/musee-des-reussites/oeuvres/charbon.html) (fiction)
+
+## Informations
+
+- [Mentions légales](https://emmanuel-vingadassalon.github.io/musee-des-reussites/mentions-legales.html)
+- [Confidentialité](https://emmanuel-vingadassalon.github.io/musee-des-reussites/confidentialite.html)
+- [Code source](https://github.com/emmanuel-vingadassalon/musee-des-reussites)
