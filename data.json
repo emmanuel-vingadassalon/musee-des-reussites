@@ -45,13 +45,13 @@
     {
       "id": "curiosity", "salle": "espace", "annee": 2012, "futur": false,
       "titre": "Curiosity se pose sur Mars",
-      "texte": "Le 6 août 2012, le robot Curiosity de la NASA se pose sur Mars après huit mois de voyage. Il découvre que la planète a eu de l'eau liquide et des conditions favorables à la vie.",
+      "texte": "Le 6 août 2012, le robot Curiosity de la NASA se pose sur Mars après huit mois de voyage. Il confirme que Mars a eu de l'eau liquide et découvre un ancien lac aux conditions favorables à la vie.",
       "image": "img/curiosity.webp", "largeur": 960, "hauteur": 890, "alt": "Autoportrait du robot Curiosity sur le sol de Mars", "credit": "NASA/JPL-Caltech/MSSS, domaine public", "source": "https://commons.wikimedia.org/wiki/File:PIA16149_MSL_Curiosity_Rover_Self_Portrait_colour_correction.jpg"
     },
     {
       "id": "ondes", "salle": "espace", "annee": 2015, "futur": false,
       "titre": "Les ondes gravitationnelles",
-      "texte": "Le 14 septembre 2015, les détecteurs LIGO captent pour la première fois les vibrations de l'espace-temps produites par la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt.",
+      "texte": "Le 14 septembre 2015, les détecteurs LIGO captent directement, pour la première fois, les vibrations de l'espace-temps produites par la fusion de deux trous noirs. Einstein les avait prédites un siècle plus tôt.",
       "image": "img/ondes.webp", "largeur": 960, "hauteur": 640, "alt": "Vue aérienne du détecteur LIGO de Hanford : deux tunnels de 4 km en forme de L dans le désert", "credit": "LIGO Laboratory, domaine public", "source": "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "orbite-mars", "salle": "espace", "annee": 2036, "futur": true,
       "titre": "Le premier équipage autour de Mars",
-      "texte": "Quatre astronautes passent un mois en orbite autour de Mars et pilotent à distance des robots à la surface. Ils rentrent sur Terre après deux ans et demi de voyage.",
+      "texte": "Quatre astronautes passent plusieurs mois en orbite autour de Mars et pilotent à distance des robots à la surface. Ils rentrent sur Terre après deux ans et demi de voyage.",
       "image": "", "alt": "", "credit": "", "source": ""
     },
     {
@@ -93,7 +93,7 @@
     {
       "id": "ozone", "salle": "planete", "annee": 2023, "futur": false,
       "titre": "La couche d'ozone se répare",
-      "texte": "Un rapport soutenu par l'ONU confirme que la couche d'ozone se reconstitue, grâce à l'interdiction mondiale des CFC décidée en 1987. Au-dessus de l'Antarctique, elle devrait retrouver son état de 1980 vers 2066.",
+      "texte": "Un rapport soutenu par l'ONU confirme que la couche d'ozone se reconstitue, grâce au protocole de Montréal, signé en 1987, qui a conduit à l'interdiction mondiale des CFC. Au-dessus de l'Antarctique, elle devrait retrouver son état de 1980 vers 2066.",
       "image": "", "alt": "", "credit": "", "source": ""
     },
     {
@@ -117,7 +117,7 @@
     {
       "id": "higgs", "salle": "comprendre", "annee": 2012, "futur": false,
       "titre": "Le boson de Higgs",
-      "texte": "Le 4 juillet 2012, le CERN, près de Genève, annonce la découverte du boson de Higgs, une particule recherchée depuis près de cinquante ans. Elle explique pourquoi les particules ont une masse. Prix Nobel de physique en 2013.",
+      "texte": "Le 4 juillet 2012, le CERN, près de Genève, annonce la découverte du boson de Higgs, une particule recherchée depuis près de cinquante ans. Elle confirme le mécanisme qui donne leur masse aux particules élémentaires. Prix Nobel de physique en 2013.",
       "image": "img/higgs.webp", "largeur": 960, "hauteur": 614, "alt": "Trajectoires de particules dans le détecteur CMS du CERN, lors d'une collision enregistrée en 2012", "credit": "CMS Collaboration, CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File:CMS-PHO-EVENTS-2012-007-1.png"
     },
     {
