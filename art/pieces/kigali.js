@@ -1,7 +1,7 @@
 // L'amendement de Kigali (2016) : réduire les HFC, gaz des réfrigérateurs et climatiseurs.
 // Un serpentin de réfrigérateur parcouru de molécules à trois atomes, agitées,
 // qui une à une deviennent des molécules plus légères et paisibles.
-import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js?v=8';
+import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js?v=9';
 
 const PERIODE = 60;
 const RANGS = 6;

@@ -1,7 +1,7 @@
 // Souvenir du futur, 2035 : le retour des récifs de corail.
 // Des coraux branchus repoussent depuis le fond ; la couleur remonte de la base vers les pointes,
 // du blanc du corail blanchi vers les teintes du vivant. Lente boucle.
-import { rgba, clamp, doux, cycle, melange, bruit } from '../kit.js?v=8';
+import { rgba, clamp, doux, cycle, melange, bruit } from '../kit.js?v=9';
 
 const PERIODE = 40;
 const PROFONDEUR = 5;

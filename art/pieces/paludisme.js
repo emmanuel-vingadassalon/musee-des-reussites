@@ -1,7 +1,7 @@
 // 2021 — Un vaccin contre le paludisme.
 // Des trajectoires fines et hésitantes de moustiques traversent la toile de gauche à droite ;
 // autour de trois figures rondes, un champ protecteur (cercles concentriques) les fait dévier.
-import { TAU, rgba, clamp, cycle, bruit } from '../kit.js?v=8';
+import { TAU, rgba, clamp, cycle, bruit } from '../kit.js?v=9';
 
 export default {
   pose: 8,

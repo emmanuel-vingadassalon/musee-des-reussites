@@ -268,3 +268,8 @@ html:not(.en-3d) .boutons, html:not(.en-3d) .aide { display: none; }
 /* Vue en liste : annule la caméra et les positions 3D posées par le script. */
 .en-liste .vue, .en-liste .monde { position: static; transform: none !important; perspective: none !important; }
 .en-liste .decor, .en-liste .fin { display: none; }
+/* Le geste du doigt fait avancer dans le musée : pas de tirage pour recharger ni de défilement parasite. */
+.en-3d .vue { touch-action: none; overscroll-behavior: none; }
+.en-3d body { overscroll-behavior: none; }
+#arret-visite { display: none; }
+.en-visite #arret-visite { display: inline-block; }

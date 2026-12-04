@@ -1,7 +1,7 @@
 // 2012 — CRISPR-Cas9, les ciseaux de l'ADN.
 // Une double hélice glisse puis s'arrête ; au centre, deux traits de coupe s'ouvrent, l'ancien segment
 // s'en va, un segment de couleur vive prend sa place, l'hélice se referme et repart. En boucle.
-import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js?v=8';
+import { TAU, rgba, clamp, doux, cycle, melange } from '../kit.js?v=9';
 
 const T = 20;
 const PH = (3 * TAU) / 8; // décalage entre les deux brins (sillons majeur et mineur)

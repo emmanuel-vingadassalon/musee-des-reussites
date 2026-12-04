@@ -1,7 +1,7 @@
 // Un traité des Nations unies pour protéger la haute mer (2023).
 // Un champ de courants agités ; dans la grande aire protégée (pointillés), les lignes s'apaisent
 // et la silhouette d'une baleine, faite de quelques traits, passe lentement.
-import { TAU, rgba, clamp, cycle, lerp, bruit, fbm } from '../kit.js?v=8';
+import { TAU, rgba, clamp, cycle, lerp, bruit, fbm } from '../kit.js?v=9';
 
 const PAS_LIGNE = 14;
 const TRAVERSEE = 70;

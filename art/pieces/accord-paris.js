@@ -1,7 +1,7 @@
 // L'accord de Paris sur le climat (2015, COP21).
 // Des lignes fines partent chacune d'un point différent du bord, convergent,
 // puis avancent ensemble en un seul faisceau sous la ligne de seuil : tous tiennent sous la limite.
-import { rgba, clamp, doux, cycle, lerp, bruit } from '../kit.js?v=8';
+import { rgba, clamp, doux, cycle, lerp, bruit } from '../kit.js?v=9';
 
 const PERIODE = 34;
 

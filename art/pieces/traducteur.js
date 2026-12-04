@@ -1,7 +1,7 @@
 // La fin de la barrière des langues (2038, souvenir du futur).
 // Des lignes horizontales forment une onde sonore ; là où passe un mot, la ligne s'épaissit et l'écrit.
 // « Bonjour » se dit tour à tour dans dix langues : chaque mot se dissout dans l'onde, le suivant en émerge.
-import { clamp, doux, rgba, melange } from '../kit.js?v=8';
+import { clamp, doux, rgba, melange } from '../kit.js?v=9';
 
 const MOTS = ['bonjour', 'hello', 'hola', 'سلام', 'jambo', '你好', 'こんにちは', 'привет', 'नमस्ते', 'olá'];
 const DUREE = 4.5;   // secondes par mot

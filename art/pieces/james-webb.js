@@ -3,7 +3,7 @@
 // petits arcs étirés par la lentille gravitationnelle d'un amas. Quelques étoiles portent les aigrettes
 // propres à Webb : 6 branches dues aux segments hexagonaux du miroir, plus 2 courtes, horizontales,
 // dues au support du miroir secondaire.
-import { TAU, rgba } from '../kit.js?v=8';
+import { TAU, rgba } from '../kit.js?v=9';
 
 export default {
   pose: 6,
