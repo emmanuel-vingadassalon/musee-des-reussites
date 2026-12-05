@@ -1,5 +1,7 @@
 # Musée des réussites de l'Humanité (2006 – 2046)
 
+> Réalisé en une nuit à la Nuit de l'Info 2026 (3-4 décembre) par une équipe de 3 étudiants de BTS SIO du lycée Turgot. Code généré avec l'assistant de code Claude Code (IA).
+
 Projet de l'équipe « 404 Sommeil Not Found Turgot » (BTS SIO, lycée Turgot) pour la Nuit de l'Info 2026, sujet 2026.
 
 Site en ligne : https://emmanuel-vingadassalon.github.io/musee-des-reussites/
